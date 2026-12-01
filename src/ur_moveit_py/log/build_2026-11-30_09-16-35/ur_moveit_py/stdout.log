@@ -1,0 +1,15 @@
+running develop
+running egg_info
+writing ur_moveit_py.egg-info/PKG-INFO
+writing dependency_links to ur_moveit_py.egg-info/dependency_links.txt
+writing entry points to ur_moveit_py.egg-info/entry_points.txt
+writing requirements to ur_moveit_py.egg-info/requires.txt
+writing top-level names to ur_moveit_py.egg-info/top_level.txt
+reading manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+writing manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+running build_ext
+Creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/lib/python3.12/site-packages/ur-moveit-py.egg-link (link to .)
+Installing move_arm script to /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/lib/ur_moveit_py
+
+Installed /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py
+running symlink_data

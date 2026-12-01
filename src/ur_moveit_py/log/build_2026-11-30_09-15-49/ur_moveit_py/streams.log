@@ -1,0 +1,32 @@
+[0.469s] Invoking command in '/local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py': PIXI_PROMPT=(ur3e-control) PS1=(ur3e-control) ${debian_chroot:+($debian_chroot)}\u@\h:\w\$ PYTHONPATH=/local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/prefix_override:/local/standlm/robotarm/.pixi/envs/default/lib/python3.12/site-packages/colcon_core/task/python/colcon_distutils_commands:/local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/lib/python3.12/site-packages:${PYTHONPATH} /local/standlm/robotarm/.pixi/envs/default/bin/python3.12 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/build --no-deps symlink_data
+[0.588s] running develop
+[0.661s] running egg_info
+[0.662s] creating ur_moveit_py.egg-info
+[0.668s] writing ur_moveit_py.egg-info/PKG-INFO
+[0.668s] writing dependency_links to ur_moveit_py.egg-info/dependency_links.txt
+[0.668s] writing entry points to ur_moveit_py.egg-info/entry_points.txt
+[0.668s] writing requirements to ur_moveit_py.egg-info/requires.txt
+[0.668s] writing top-level names to ur_moveit_py.egg-info/top_level.txt
+[0.668s] writing manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+[0.682s] reading manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+[0.682s] writing manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+[0.689s] running build_ext
+[0.689s] Creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/lib/python3.12/site-packages/ur-moveit-py.egg-link (link to .)
+[0.689s] Installing move_arm script to /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/lib/ur_moveit_py
+[0.689s] 
+[0.690s] Installed /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py
+[0.690s] running symlink_data
+[0.690s] creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ament_index
+[0.690s] creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ament_index/resource_index
+[0.690s] creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ament_index/resource_index/packages
+[0.690s] symbolically linking /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/resource/ur_moveit_py -> /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ament_index/resource_index/packages
+[0.690s] symbolically linking /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/package.xml -> /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py
+[0.690s] creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/launch
+[0.690s] symbolically linking /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/launch/move_arm.launch.py -> /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/launch
+[0.690s] creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/srdf
+[0.690s] symbolically linking /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/srdf/ur.srdf.xacro -> /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/srdf
+[0.690s] creating /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/config
+[0.690s] symbolically linking /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/config/kinematics.yaml -> /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/config
+[0.690s] symbolically linking /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/config/moveit_controllers.yaml -> /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/config
+[0.690s] symbolically linking /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/config/ompl_planning.yaml -> /local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/share/ur_moveit_py/config
+[0.702s] Invoked command in '/local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py' returned '0': PIXI_PROMPT=(ur3e-control) PS1=(ur3e-control) ${debian_chroot:+($debian_chroot)}\u@\h:\w\$ PYTHONPATH=/local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/prefix_override:/local/standlm/robotarm/.pixi/envs/default/lib/python3.12/site-packages/colcon_core/task/python/colcon_distutils_commands:/local/standlm/robotarm/src/ur_moveit_py/install/ur_moveit_py/lib/python3.12/site-packages:${PYTHONPATH} /local/standlm/robotarm/.pixi/envs/default/bin/python3.12 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /local/standlm/robotarm/src/ur_moveit_py/build/ur_moveit_py/build --no-deps symlink_data

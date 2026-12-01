@@ -1,0 +1,30 @@
+running develop
+running egg_info
+creating ur_moveit_py.egg-info
+writing ur_moveit_py.egg-info/PKG-INFO
+writing dependency_links to ur_moveit_py.egg-info/dependency_links.txt
+writing entry points to ur_moveit_py.egg-info/entry_points.txt
+writing requirements to ur_moveit_py.egg-info/requires.txt
+writing top-level names to ur_moveit_py.egg-info/top_level.txt
+writing manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+reading manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+writing manifest file 'ur_moveit_py.egg-info/SOURCES.txt'
+running build_ext
+Creating /local/standlm/robotarm/src/install/ur_moveit_py/lib/python3.12/site-packages/ur-moveit-py.egg-link (link to .)
+Installing move_arm script to /local/standlm/robotarm/src/install/ur_moveit_py/lib/ur_moveit_py
+
+Installed /local/standlm/robotarm/src/build/ur_moveit_py
+running symlink_data
+creating /local/standlm/robotarm/src/install/ur_moveit_py/share/ament_index
+creating /local/standlm/robotarm/src/install/ur_moveit_py/share/ament_index/resource_index
+creating /local/standlm/robotarm/src/install/ur_moveit_py/share/ament_index/resource_index/packages
+symbolically linking /local/standlm/robotarm/src/build/ur_moveit_py/resource/ur_moveit_py -> /local/standlm/robotarm/src/install/ur_moveit_py/share/ament_index/resource_index/packages
+symbolically linking /local/standlm/robotarm/src/build/ur_moveit_py/package.xml -> /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py
+creating /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/launch
+symbolically linking /local/standlm/robotarm/src/build/ur_moveit_py/launch/move_arm.launch.py -> /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/launch
+creating /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/srdf
+symbolically linking /local/standlm/robotarm/src/build/ur_moveit_py/srdf/ur.srdf.xacro -> /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/srdf
+creating /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/config
+symbolically linking /local/standlm/robotarm/src/build/ur_moveit_py/config/kinematics.yaml -> /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/config
+symbolically linking /local/standlm/robotarm/src/build/ur_moveit_py/config/moveit_controllers.yaml -> /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/config
+symbolically linking /local/standlm/robotarm/src/build/ur_moveit_py/config/ompl_planning.yaml -> /local/standlm/robotarm/src/install/ur_moveit_py/share/ur_moveit_py/config

@@ -1,0 +1,2 @@
+[console_scripts]
+move_arm = ur_moveit_py.move_arm:main

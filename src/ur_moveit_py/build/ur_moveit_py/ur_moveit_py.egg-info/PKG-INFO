@@ -1,0 +1,8 @@
+Metadata-Version: 2.1
+Name: ur_moveit_py
+Version: 0.0.0
+Summary: Minimal working example of Moveit Python API for UR
+Maintainer: Alex Nilles
+Maintainer-email: nillesa2@wwu.edu
+License: freeware
+Requires-Dist: setuptools

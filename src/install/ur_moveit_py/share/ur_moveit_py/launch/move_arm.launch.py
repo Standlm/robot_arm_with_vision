@@ -1,0 +1,1 @@
+/local/standlm/robotarm/src/build/ur_moveit_py/launch/move_arm.launch.py
