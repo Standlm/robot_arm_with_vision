@@ -3,22 +3,24 @@ import argparse
 import json
 import os
 from pathlib import Path
+from random import SystemRandom
 import signal
 import subprocess
 import sys
 import time
 from math import isfinite
+from uuid import uuid4
 
 VISION = Path(__file__).resolve().parent
 ROBOT = VISION.parent
 OUTPUTS = VISION / 'outputs'
 
 
-def start_ros(*command):
+def start_ros(*command, env):
     # Keep each launch and its descendants in a separate group for cleanup.
     return subprocess.Popen(
         ['pixi', 'run', *command], cwd=ROBOT, stdin=subprocess.DEVNULL,
-        start_new_session=True,
+        start_new_session=True, env=env,
     )
 
 
@@ -78,19 +80,30 @@ def main():
           flush=True)
 
     subprocess.run(['pixi', 'run', 'build'], cwd=ROBOT, check=True)
+    # Keep stale or neighboring simulations from supplying our clock, robot
+    # description, joint states, or controller services.
+    sim_env = os.environ.copy()
+    sim_env.update(
+        ROS_DOMAIN_ID=sim_env.get('ROS_DOMAIN_ID') or str(SystemRandom().randint(1, 101)),
+        ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST',
+        GZ_PARTITION=f'robot_arm_{uuid4().hex}',
+    )
+    print(f"Simulation ROS_DOMAIN_ID={sim_env['ROS_DOMAIN_ID']} "
+          f"GZ_PARTITION={sim_env['GZ_PARTITION']}", flush=True)
     processes = []
     try:
-        processes.append(start_ros('sim'))
+        processes.append(start_ros('sim', env=sim_env))
         processes.append(start_ros(
             'bash', '-c',
             'source install/setup.bash && exec ros2 launch ur_moveit_py drawing_sim.launch.py "$@"',
             'drawing-subscriber', *(f'{name}:={value}' for name, value in vars(paper).items()),
+            env=sim_env,
         ))
         with subprocess.Popen(
             ['pixi', 'run', 'bash', '-c',
              'source install/setup.bash && exec ros2 run ur_moveit_py drawing_publisher "$1"',
              'drawing-publisher', str(drawing)],
-            cwd=ROBOT,
+            cwd=ROBOT, env=sim_env,
         ) as publisher:
             if publisher.wait():
                 raise RuntimeError('Drawing publisher failed. See ROS output above.')
