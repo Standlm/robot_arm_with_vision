@@ -2,6 +2,7 @@
 
 from collections import deque
 from math import isclose, isfinite
+from time import monotonic
 
 import rclpy
 from action_msgs.msg import GoalStatus
@@ -56,7 +57,8 @@ class DrawingSubscriber(Node):
         self.pending = deque()
         self.active = False
         self.joint_state_stamp = None
-        self.waiting_for_state = False
+        self.joint_state_received_at = None
+        self.waiting_for = []
         self.move_group = ActionClient(self, MoveGroup, '/move_action')
         self.execute = ActionClient(self, ExecuteTrajectory, '/execute_trajectory')
         self.cartesian = self.create_client(GetCartesianPath, '/compute_cartesian_path')
@@ -80,14 +82,25 @@ class DrawingSubscriber(Node):
         }
         if UR_JOINTS <= valid_joints:
             self.joint_state_stamp = Time.from_msg(message.header.stamp)
+            self.joint_state_received_at = monotonic()
 
-    def has_current_joint_state(self):
+    def joint_state_wait_reason(self):
         now = self.get_clock().now()
         stamp = self.joint_state_stamp
-        return (
-            stamp is not None and stamp.nanoseconds > 0
-            and 0 <= (now - stamp).nanoseconds <= 1_000_000_000
-        )
+        if now.nanoseconds == 0:
+            return 'Gazebo /clock to start'
+        if stamp is None:
+            return 'all six UR3e positions on /joint_states'
+        if monotonic() - self.joint_state_received_at > 1.0:
+            return 'new /joint_states (check that Gazebo is playing and the broadcaster is active)'
+        if stamp.nanoseconds == 0:
+            return 'nonzero timestamps on /joint_states'
+        # Gazebo clock and joint states arrive on separate topics, so the latest
+        # joint state can be slightly ahead of the clock seen by this node.
+        age = (now - stamp).nanoseconds
+        if not -100_000_000 <= age <= 1_000_000_000:
+            return '/joint_states timestamps aligned with the ROS clock'
+        return None
 
     def on_drawing(self, message):
         if not message.header.frame_id or not message.strokes or any(
@@ -104,22 +117,27 @@ class DrawingSubscriber(Node):
     def start_next(self):
         if self.active or not self.pending:
             return
-        if not self.has_current_joint_state():
-            if not self.waiting_for_state:
-                self.get_logger().info(
-                    'Drawing queued. Waiting for fresh UR3e joint states. '
-                    'Check /joint_states and the Gazebo /clock if this persists.'
-                )
-                self.waiting_for_state = True
+        missing = []
+        joint_state_wait = self.joint_state_wait_reason()
+        if joint_state_wait is not None:
+            missing.append(joint_state_wait)
+        if not self.cartesian.service_is_ready():
+            missing.append('/compute_cartesian_path service')
+        if not self.move_group.server_is_ready():
+            missing.append('/move_action action')
+        if not self.execute.server_is_ready():
+            missing.append('/execute_trajectory action')
+        if self.planning_scene is not None and not self.planning_scene.service_is_ready():
+            missing.append('/apply_planning_scene service')
+
+        if missing:
+            if missing != self.waiting_for:
+                self.get_logger().info(f'Drawing queued. Waiting for {", ".join(missing)}')
+                self.waiting_for = missing
             return
-        self.waiting_for_state = False
-        if (
-            not self.cartesian.service_is_ready()
-            or not self.move_group.server_is_ready() or not self.execute.server_is_ready()
-            or (self.planning_scene is not None and not self.planning_scene.service_is_ready())
-        ):
-            return
+        self.waiting_for = []
         self.active = True
+        self.get_logger().info('MoveIt and joint states ready. Starting drawing.')
         # Run outside the timer's callback group so service/action callbacks can run.
         self.executor.create_task(self.draw, self.pending.popleft())
 

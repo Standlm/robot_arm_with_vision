@@ -1,4 +1,5 @@
 """Capture one drawing, publish it, and keep the simulation open."""
+import argparse
 import json
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import signal
 import subprocess
 import sys
 import time
+from math import isfinite
 
 VISION = Path(__file__).resolve().parent
 ROBOT = VISION.parent
@@ -38,34 +40,51 @@ def check_running(processes):
     for process in processes:
         status = process.poll()
         if status is not None:
-            raise RuntimeError(f'{process.args[-1]} exited with status {status}')
+            name = 'simulation' if process.args[2] == 'sim' else 'drawing subscriber launch'
+            raise RuntimeError(f'{name} exited with status {status}')
 
 
 def main():
-    if sys.platform != 'linux' and not any(arg in {'-h', '--help'} for arg in sys.argv[1:]):
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument('--paper-x', type=float, default=-0.15)
+    parser.add_argument('--paper-y', type=float, default=0.25)
+    parser.add_argument('--paper-z', type=float, default=0.0)
+    parser.add_argument('--paper-yaw', type=float, default=0.0)
+    paper, vision_args = parser.parse_known_args()
+    if any(arg in {'-h', '--help'} for arg in vision_args):
+        print('Simulation paper pose: --paper-x X --paper-y Y --paper-z Z --paper-yaw RADIANS',
+              flush=True)
+        subprocess.run([sys.executable, str(VISION / 'main.py'), '--help'], check=True)
+        return
+    if not all(isfinite(value) for value in vars(paper).values()):
+        parser.error('Paper coordinates and yaw must be finite.')
+    if sys.platform != 'linux':
         raise RuntimeError('The robot workspace Pixi environment requires Linux x86-64.')
 
     subprocess.run(
-        [sys.executable, str(VISION / 'main.py'), *sys.argv[1:],
+        [sys.executable, str(VISION / 'main.py'), *vision_args,
          '--once', '--output-dir', str(OUTPUTS)],
         check=True,
     )
-    if any(arg in {'-h', '--help'} for arg in sys.argv[1:]):
-        return
-
     drawing = OUTPUTS / 'drawing_paths.json'
     payload = json.loads(drawing.read_text())
     if not payload['strokes']:
         raise RuntimeError('No strokes were detected. Check the captured image and try again.')
     if payload['frame_id'] != 'drawing_plane':
         raise RuntimeError('The simulation launch provides the drawing_plane frame.')
+    xs, ys = zip(*((x, y) for stroke in payload['strokes'] for x, y, *_ in stroke))
+    print(f'Drawing bounds from the paper’s bottom-left corner: '
+          f'X {min(xs):.3f} to {max(xs):.3f} m, Y {min(ys):.3f} to {max(ys):.3f} m',
+          flush=True)
 
     subprocess.run(['pixi', 'run', 'build'], cwd=ROBOT, check=True)
     processes = []
     try:
         processes.append(start_ros('sim'))
         processes.append(start_ros(
-            'bash', '-c', 'source install/setup.bash && exec ros2 launch ur_moveit_py drawing_sim.launch.py',
+            'bash', '-c',
+            'source install/setup.bash && exec ros2 launch ur_moveit_py drawing_sim.launch.py "$@"',
+            'drawing-subscriber', *(f'{name}:={value}' for name, value in vars(paper).items()),
         ))
         with subprocess.Popen(
             ['pixi', 'run', 'bash', '-c',

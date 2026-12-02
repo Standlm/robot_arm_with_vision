@@ -43,8 +43,10 @@ each point are X and Y in meters from the drawing plane's bottom-left corner.
 X and Y follow the drawing frame's axes. Existing three-value points are accepted and
 their third value is ignored. Split disconnected lines into separate strokes.
 
-The simulation drawing frame is horizontal at world Z=0 and starts at
-world X=-0.15 m, Y=0.25 m. Its positive Z points up. The launch adds the floor
+The simulation drawing frame is horizontal with its origin at world
+`(-0.15, 0.25, 0)` by default. Its positive Z points up. Set `paper_x`,
+`paper_y`, `paper_z`, and `paper_yaw` on `drawing_sim.launch.py` to match the
+paper's bottom-left corner and heading. The launch adds the floor
 to MoveIt's planning scene for collision checking. The default `drawing_z`
 is 0 m, the paper surface along the drawing frame's Z axis. The default
 `tip_offset_m` is 0.15 m, matching the existing tool model's offset along

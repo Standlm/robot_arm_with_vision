@@ -7,6 +7,14 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 def generate_launch_description():
     return LaunchDescription([
+        DeclareLaunchArgument('paper_x', default_value='-0.15',
+                              description='World X of the bottom-left paper corner in metres'),
+        DeclareLaunchArgument('paper_y', default_value='0.25',
+                              description='World Y of the bottom-left paper corner in metres'),
+        DeclareLaunchArgument('paper_z', default_value='0.0',
+                              description='World Z of the paper surface in metres'),
+        DeclareLaunchArgument('paper_yaw', default_value='0.0',
+                              description='Paper rotation about world +Z in radians'),
         DeclareLaunchArgument('drawing_z', default_value='0.0',
                               description='Paper surface Z in the drawing frame, in metres'),
         DeclareLaunchArgument('tip_offset_m', default_value='0.15',
@@ -18,7 +26,10 @@ def generate_launch_description():
             package='tf2_ros',
             executable='static_transform_publisher',
             arguments=[
-                '--x', '-0.15', '--y', '0.25', '--z', '0.0',
+                '--x', LaunchConfiguration('paper_x'),
+                '--y', LaunchConfiguration('paper_y'),
+                '--z', LaunchConfiguration('paper_z'),
+                '--yaw', LaunchConfiguration('paper_yaw'),
                 '--frame-id', 'world', '--child-frame-id', 'drawing_plane',
             ],
         ),
