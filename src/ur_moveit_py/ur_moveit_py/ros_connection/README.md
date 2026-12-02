@@ -19,10 +19,11 @@ JSON
 
 Watch the tool move in Gazebo and look for
 `Executed drawing with 2 strokes` in the subscriber terminal. The subscriber
-processes drawings in arrival order. It approaches the first point of each
-stroke with 2 cm of clearance, traces the stroke as a Cartesian path, and
-lifts at the end. An incomplete Cartesian plan stops that drawing and logs
-which stroke failed.
+processes drawings in arrival order. The marker points down toward the paper.
+In the pen-down state the tip follows the paper surface. In the pen-up state
+the tip is 2 cm above the paper for approach, transfer between strokes, and
+the final lift. An incomplete Cartesian plan stops that drawing and logs which
+stroke failed.
 
 ## Connect the vision pipeline
 
@@ -42,10 +43,22 @@ X and Y follow the drawing frame's axes. Existing three-value points are accepte
 their third value is ignored. Split disconnected lines into separate strokes.
 
 The simulation drawing frame is horizontal at world Z=0 and starts at
-world X=-0.15 m, Y=0.25 m. Its positive Z points up. The launch sets
-`drawing_z` to 5 mm above the floor and adds the floor to MoveIt's planning
-scene for collision checking. The subscriber's `drawing_z` parameter is the
-tool height along the frame's Z axis. If you already publish a calibrated TF
+world X=-0.15 m, Y=0.25 m. Its positive Z points up. The launch adds the floor
+to MoveIt's planning scene for collision checking. The default `drawing_z`
+is 0 m, the paper surface along the drawing frame's Z axis. The default
+`tip_offset_m` is 0.15 m, matching the existing tool model's offset along
+`tool0` local +Z. With the default orientation, the flange is 15 cm above the
+paper in pen-down and 17 cm above it in pen-up.
+
+Measure from `tool0` to the mounted Sharpie tip and substitute that distance
+for `tip_offset_m`. Set `drawing_z` to the measured paper surface height in
+the drawing frame, and use `lift_m` to adjust tip clearance. For example:
+
+```bash
+ros2 launch ur_moveit_py drawing_sim.launch.py tip_offset_m:=0.12 drawing_z:=0.001 lift_m:=0.02
+```
+
+If you already publish a calibrated TF
 frame, run `ros2 run ur_moveit_py drawing_subscriber --ros-args -p use_sim_time:=true`
 from the sourced workspace and publish with that frame ID. For the code above,
 keep the publisher context open across drawings. The context manages its own

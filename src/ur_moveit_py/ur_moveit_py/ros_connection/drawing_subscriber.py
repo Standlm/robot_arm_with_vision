@@ -26,13 +26,22 @@ class DrawingSubscriber(Node):
         super().__init__('drawing_path_subscriber')
         self.drawing_z = self.declare_parameter('drawing_z', 0.0).value
         self.lift = self.declare_parameter('lift_m', 0.02).value
+        tip_offset = self.declare_parameter('tip_offset_m', 0.15).value
         orientation = self.declare_parameter('tool_orientation', [1.0, 0.0, 0.0, 0.0]).value
         if not isfinite(self.drawing_z) or not isfinite(self.lift) or self.lift <= 0:
             raise ValueError('Set a finite drawing_z and a positive finite lift_m')
         if len(orientation) != 4 or not isclose(sum(v * v for v in orientation), 1.0):
             raise ValueError('Set tool_orientation to a unit XYZW quaternion')
-        self.orientation = Quaternion(
-            x=orientation[0], y=orientation[1], z=orientation[2], w=orientation[3]
+        if not isfinite(tip_offset) or tip_offset < 0:
+            raise ValueError('Set tip_offset_m to a finite, nonnegative distance')
+        x, y, z, w = orientation
+        self.orientation = Quaternion(x=x, y=y, z=z, w=w)
+        # Rotate tool0's local +Z axis into the drawing frame. The default
+        # orientation points it straight down, toward the paper.
+        self.tip_offset = (
+            tip_offset * 2 * (x * z + w * y),
+            tip_offset * 2 * (y * z - w * x),
+            tip_offset * (1 - 2 * (x * x + y * y)),
         )
 
         self.pending = deque()
@@ -82,7 +91,7 @@ class DrawingSubscriber(Node):
                 await self.apply_gazebo_floor()
             for index, stroke in enumerate(drawing.strokes, start=1):
                 try:
-                    await self.draw_stroke(header, stroke)
+                    await self.draw_stroke(header, stroke, first_stroke=index == 1)
                 except RuntimeError as error:
                     raise RuntimeError(f'Stroke {index}: {error}') from error
             self.get_logger().info(f'Executed drawing with {len(drawing.strokes)} strokes')
@@ -107,16 +116,25 @@ class DrawingSubscriber(Node):
         if not result.success:
             raise RuntimeError('MoveIt rejected the Gazebo floor collision object')
 
-    def pose(self, point, z):
-        return Pose(position=Point(x=point.x, y=point.y, z=z), orientation=self.orientation)
+    def tool_pose(self, point, *, pen_down):
+        tip_z = self.drawing_z if pen_down else self.drawing_z + self.lift
+        offset_x, offset_y, offset_z = self.tip_offset
+        return Pose(
+            position=Point(x=point.x - offset_x, y=point.y - offset_y, z=tip_z - offset_z),
+            orientation=self.orientation,
+        )
 
-    async def draw_stroke(self, header, stroke):
-        clearance_z = self.drawing_z + self.lift
-        approach = self.pose(stroke.points[0], clearance_z)
-        await self.run_action(self.move_group, self.approach_goal(header, approach), 'Approach')
+    async def draw_stroke(self, header, stroke, *, first_stroke):
+        pen_up_start = self.tool_pose(stroke.points[0], pen_down=False)
+        if first_stroke:
+            goal = self.approach_goal(header, pen_up_start)
+            await self.run_action(self.move_group, goal, 'Pen-up approach')
 
-        waypoints = [self.pose(point, self.drawing_z) for point in stroke.points]
-        waypoints.append(self.pose(stroke.points[-1], clearance_z))
+        # Each completed stroke leaves the tip raised. Transfer to the next
+        # stroke at that height, then lower, trace, and lift in one checked path.
+        waypoints = [] if first_stroke else [pen_up_start]
+        waypoints.extend(self.tool_pose(point, pen_down=True) for point in stroke.points)
+        waypoints.append(self.tool_pose(stroke.points[-1], pen_down=False))
         request = GetCartesianPath.Request(
             header=header, group_name='ur_manipulator', link_name='tool0',
             waypoints=waypoints, max_step=0.005, avoid_collisions=True,
