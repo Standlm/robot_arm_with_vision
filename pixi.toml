@@ -17,7 +17,7 @@ build = "colcon build --base-paths src --symlink-install"
 # launch RVIz and driver for mock hardware (launch this before control-sim for viz without physics)
 mock = "ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=0.0.0.0 use_mock_hardware:=true launch_rviz:=true"
 # launch gazebo for physics simulation (uses gazebo drivers for UR - don't need to run driver or mock)
-sim = "ros2 launch ur_simulation_gz ur_sim_moveit.launch.py ur_type:=ur3e"
+sim = 'ros2 launch ur_simulation_gz ur_sim_moveit.launch.py ur_type:=ur3e moveit_launch_file:="$PIXI_PROJECT_ROOT/src/ur_moveit_py/launch/gazebo_moveit.launch.py"'
 # Connect drawing paths to MoveIt in the running simulation.
 drawing-sim = { cmd = "bash -c 'source install/setup.bash && ros2 launch ur_moveit_py drawing_sim.launch.py'", depends-on = ["build"] }
 # launch driver for robot hardware (launch this before control-hw)

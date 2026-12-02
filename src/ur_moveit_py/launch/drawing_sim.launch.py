@@ -21,6 +21,9 @@ def generate_launch_description():
                               description='Tip offset of the preinstalled marker along tool +Z, in metres'),
         DeclareLaunchArgument('lift_m', default_value='0.02',
                               description='Marker tip clearance above the paper, in metres'),
+        DeclareLaunchArgument('trajectory_controller',
+                              default_value='scaled_joint_trajectory_controller',
+                              description='Joint trajectory controller that must be active'),
         # Horizontal drawing area in the Gazebo world. Positive Z lifts the tool.
         Node(
             package='tf2_ros',
@@ -41,6 +44,9 @@ def generate_launch_description():
                 'drawing_z': ParameterValue(LaunchConfiguration('drawing_z'), value_type=float),
                 'tip_offset_m': ParameterValue(LaunchConfiguration('tip_offset_m'), value_type=float),
                 'lift_m': ParameterValue(LaunchConfiguration('lift_m'), value_type=float),
+                'trajectory_controller': ParameterValue(
+                    LaunchConfiguration('trajectory_controller'), value_type=str,
+                ),
                 'add_gazebo_floor': True,
             }],
             output='screen',

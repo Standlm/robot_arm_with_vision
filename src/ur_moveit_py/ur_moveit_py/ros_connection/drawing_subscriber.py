@@ -6,14 +6,15 @@ from time import monotonic
 
 import rclpy
 from action_msgs.msg import GoalStatus
+from builtin_interfaces.msg import Duration
+from controller_manager_msgs.srv import ListControllers
 from drawing_interfaces.msg import DrawingPaths
-from geometry_msgs.msg import Point, Pose, Quaternion
+from geometry_msgs.msg import Point, Pose, PoseStamped, Quaternion
 from moveit_msgs.action import ExecuteTrajectory, MoveGroup
 from moveit_msgs.msg import (
-    CollisionObject, Constraints, MoveItErrorCodes, OrientationConstraint,
-    PlanningScene, PositionConstraint,
+    CollisionObject, Constraints, JointConstraint, MoveItErrorCodes, PlanningScene,
 )
-from moveit_msgs.srv import ApplyPlanningScene, GetCartesianPath
+from moveit_msgs.srv import ApplyPlanningScene, GetCartesianPath, GetPositionIK
 from rclpy.action import ActionClient
 from rclpy.clock import Clock, ClockType
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
@@ -59,8 +60,16 @@ class DrawingSubscriber(Node):
         self.joint_state_stamp = None
         self.joint_state_received_at = None
         self.waiting_for = []
+        self.controller_name = self.declare_parameter('trajectory_controller', '').value
+        self.controllers = (
+            self.create_client(ListControllers, '/controller_manager/list_controllers')
+            if self.controller_name else None
+        )
+        self.controller_status = None
+        self.controller_status_deadline = 0.0
         self.move_group = ActionClient(self, MoveGroup, '/move_action')
         self.execute = ActionClient(self, ExecuteTrajectory, '/execute_trajectory')
+        self.ik = self.create_client(GetPositionIK, '/compute_ik')
         self.cartesian = self.create_client(GetCartesianPath, '/compute_cartesian_path')
         self.add_gazebo_floor = self.declare_parameter('add_gazebo_floor', False).value
         self.planning_scene = (
@@ -114,6 +123,26 @@ class DrawingSubscriber(Node):
         self.pending.append(message)
         self.get_logger().info(f'Queued drawing in {message.header.frame_id}')
 
+    def controller_ready(self):
+        if self.controller_status is not None and not self.controller_status.done():
+            if monotonic() < self.controller_status_deadline:
+                return False
+            self.controllers.remove_pending_request(self.controller_status)
+            self.controller_status = None
+        if not self.controllers.service_is_ready():
+            return False
+        if self.controller_status is None:
+            self.controller_status = self.controllers.call_async(ListControllers.Request())
+            self.controller_status_deadline = monotonic() + 2.0
+            return False
+        status = self.controller_status
+        self.controller_status = None
+        response = status.result()
+        return any(
+            controller.name == self.controller_name and controller.state == 'active'
+            for controller in response.controller
+        )
+
     def start_next(self):
         if self.active or not self.pending:
             return
@@ -123,12 +152,16 @@ class DrawingSubscriber(Node):
             missing.append(joint_state_wait)
         if not self.cartesian.service_is_ready():
             missing.append('/compute_cartesian_path service')
+        if not self.ik.service_is_ready():
+            missing.append('/compute_ik service')
         if not self.move_group.server_is_ready():
             missing.append('/move_action action')
         if not self.execute.server_is_ready():
             missing.append('/execute_trajectory action')
         if self.planning_scene is not None and not self.planning_scene.service_is_ready():
             missing.append('/apply_planning_scene service')
+        if self.controllers is not None and not self.controller_ready():
+            missing.append(f'active {self.controller_name}')
 
         if missing:
             if missing != self.waiting_for:
@@ -137,7 +170,7 @@ class DrawingSubscriber(Node):
             return
         self.waiting_for = []
         self.active = True
-        self.get_logger().info('MoveIt and joint states ready. Starting drawing.')
+        self.get_logger().info('Motion prerequisites ready. Starting drawing.')
         # Run outside the timer's callback group so service/action callbacks can run.
         self.executor.create_task(self.draw, self.pending.popleft())
 
@@ -186,7 +219,7 @@ class DrawingSubscriber(Node):
     async def draw_stroke(self, header, stroke, *, first_stroke):
         pen_up_start = self.tool_pose(stroke.points[0], pen_down=False)
         if first_stroke:
-            goal = self.approach_goal(header, pen_up_start)
+            goal = await self.approach_goal(header, pen_up_start)
             await self.run_action(self.move_group, goal, 'Pen-up approach')
 
         # Each completed stroke leaves the tip raised. Transfer to the next
@@ -208,22 +241,41 @@ class DrawingSubscriber(Node):
         goal = ExecuteTrajectory.Goal(trajectory=response.solution)
         await self.run_action(self.execute, goal, 'Stroke execution')
 
-    def approach_goal(self, header, pose):
-        position = PositionConstraint(header=header, link_name='tool0', weight=1.0)
-        position.constraint_region.primitives = [
-            SolidPrimitive(type=SolidPrimitive.SPHERE, dimensions=[0.001])
-        ]
-        position.constraint_region.primitive_poses = [pose]
-        orientation = OrientationConstraint(
-            header=header, link_name='tool0', orientation=pose.orientation, weight=1.0,
-            absolute_x_axis_tolerance=0.01, absolute_y_axis_tolerance=0.01,
-            absolute_z_axis_tolerance=0.01,
-        )
+    async def approach_goal(self, header, pose):
+        position = pose.position
+        target = (f'tool0 at ({position.x:.3f}, {position.y:.3f}, {position.z:.3f}) m '
+                  f'in {header.frame_id}')
+        self.get_logger().info(f'Planning pen-up approach to {target}')
+        request = GetPositionIK.Request()
+        request.ik_request.group_name = 'ur_manipulator'
+        request.ik_request.ik_link_name = 'tool0'
+        request.ik_request.pose_stamped = PoseStamped(header=header, pose=pose)
+        request.ik_request.avoid_collisions = True
+        request.ik_request.timeout = Duration(sec=1)
+        response = await self.ik.call_async(request)
+        code = response.error_code.val
+        if code == MoveItErrorCodes.NO_IK_SOLUTION:
+            raise RuntimeError(
+                f'No collision-free IK solution found for {target}. Check paper pose and tool orientation.'
+            )
+        if code != MoveItErrorCodes.SUCCESS:
+            raise RuntimeError(f'Pen-up IK failed for {target} (MoveIt error {code})')
+
+        solution = response.solution.joint_state
+        positions = dict(zip(solution.name, solution.position))
+        if not all(name in positions and isfinite(positions[name]) for name in UR_JOINTS):
+            raise RuntimeError('Pen-up IK returned an incomplete or invalid arm state')
         goal = MoveGroup.Goal()
         goal.request.group_name = 'ur_manipulator'
         goal.request.start_state.is_diff = True
         goal.request.goal_constraints = [
-            Constraints(position_constraints=[position], orientation_constraints=[orientation])
+            Constraints(joint_constraints=[
+                JointConstraint(
+                    joint_name=name, position=positions[name], weight=1.0,
+                    tolerance_above=0.0001, tolerance_below=0.0001,
+                )
+                for name in sorted(UR_JOINTS)
+            ])
         ]
         goal.request.allowed_planning_time = 5.0
         goal.request.num_planning_attempts = 3
