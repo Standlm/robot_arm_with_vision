@@ -14,11 +14,20 @@ from moveit_msgs.msg import (
 )
 from moveit_msgs.srv import ApplyPlanningScene, GetCartesianPath
 from rclpy.action import ActionClient
+from rclpy.clock import Clock, ClockType
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
 from rclpy.node import Node
-from rclpy.qos import DurabilityPolicy, QoSProfile
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import JointState
 from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import Header
+
+
+UR_JOINTS = {
+    'shoulder_pan_joint', 'shoulder_lift_joint', 'elbow_joint',
+    'wrist_1_joint', 'wrist_2_joint', 'wrist_3_joint',
+}
 
 
 class DrawingSubscriber(Node):
@@ -46,6 +55,8 @@ class DrawingSubscriber(Node):
 
         self.pending = deque()
         self.active = False
+        self.joint_state_stamp = None
+        self.waiting_for_state = False
         self.move_group = ActionClient(self, MoveGroup, '/move_action')
         self.execute = ActionClient(self, ExecuteTrajectory, '/execute_trajectory')
         self.cartesian = self.create_client(GetCartesianPath, '/compute_cartesian_path')
@@ -56,8 +67,27 @@ class DrawingSubscriber(Node):
         )
         qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(DrawingPaths, '/drawing_paths', self.on_drawing, qos)
-        self.create_timer(0.1, self.start_next)
+        self.create_subscription(
+            JointState, '/joint_states', self.on_joint_state, qos_profile_sensor_data,
+        )
+        self.create_timer(0.1, self.start_next, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.get_logger().info('Waiting for drawings on /drawing_paths and for MoveIt')
+
+    def on_joint_state(self, message):
+        valid_joints = {
+            name for name, position in zip(message.name, message.position)
+            if isfinite(position)
+        }
+        if UR_JOINTS <= valid_joints:
+            self.joint_state_stamp = Time.from_msg(message.header.stamp)
+
+    def has_current_joint_state(self):
+        now = self.get_clock().now()
+        stamp = self.joint_state_stamp
+        return (
+            stamp is not None and stamp.nanoseconds > 0
+            and 0 <= (now - stamp).nanoseconds <= 1_000_000_000
+        )
 
     def on_drawing(self, message):
         if not message.header.frame_id or not message.strokes or any(
@@ -72,8 +102,19 @@ class DrawingSubscriber(Node):
         self.get_logger().info(f'Queued drawing in {message.header.frame_id}')
 
     def start_next(self):
+        if self.active or not self.pending:
+            return
+        if not self.has_current_joint_state():
+            if not self.waiting_for_state:
+                self.get_logger().info(
+                    'Drawing queued. Waiting for fresh UR3e joint states. '
+                    'Check /joint_states and the Gazebo /clock if this persists.'
+                )
+                self.waiting_for_state = True
+            return
+        self.waiting_for_state = False
         if (
-            self.active or not self.pending or not self.cartesian.service_is_ready()
+            not self.cartesian.service_is_ready()
             or not self.move_group.server_is_ready() or not self.execute.server_is_ready()
             or (self.planning_scene is not None and not self.planning_scene.service_is_ready())
         ):

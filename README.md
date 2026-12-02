@@ -22,8 +22,9 @@ vision/.venv/bin/python vision/run_pipeline.py
 
 Click the board corners clockwise from the top left and press **s** to capture.
 The runner builds the ROS workspace, starts Gazebo and the drawing subscriber,
-and sends the drawing. Press **Ctrl+C** to stop the simulation. On later runs,
-only the last command is needed.
+and sends the drawing. The subscriber assumes a marker is already mounted
+with its tip 15 cm from `tool0` and waits for fresh joint states before drawing.
+Press **Ctrl+C** to stop the simulation. On later runs, only the last command is needed.
 
 For a saved image, add `--image /path/to/drawing.png` to the last command.
 See the [vision README](vision/README.md) for capture options and output files.

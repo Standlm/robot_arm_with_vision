@@ -19,7 +19,8 @@ JSON
 
 Watch the tool move in Gazebo and look for
 `Executed drawing with 2 strokes` in the subscriber terminal. The subscriber
-processes drawings in arrival order. The marker points down toward the paper.
+waits for fresh joint states and processes drawings in arrival order. It
+assumes the marker is already mounted and points it down toward the paper.
 In the pen-down state the tip follows the paper surface. In the pen-up state
 the tip is 2 cm above the paper for approach, transfer between strokes, and
 the final lift. An incomplete Cartesian plan stops that drawing and logs which
@@ -50,8 +51,8 @@ is 0 m, the paper surface along the drawing frame's Z axis. The default
 `tool0` local +Z. With the default orientation, the flange is 15 cm above the
 paper in pen-down and 17 cm above it in pen-up.
 
-Measure from `tool0` to the mounted Sharpie tip and substitute that distance
-for `tip_offset_m`. Set `drawing_z` to the measured paper surface height in
+If the mounted marker has a different offset, set `tip_offset_m` to the
+distance from `tool0` to its tip. Set `drawing_z` to the measured paper surface height in
 the drawing frame, and use `lift_m` to adjust tip clearance. For example:
 
 ```bash

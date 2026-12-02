@@ -10,7 +10,7 @@ def generate_launch_description():
         DeclareLaunchArgument('drawing_z', default_value='0.0',
                               description='Paper surface Z in the drawing frame, in metres'),
         DeclareLaunchArgument('tip_offset_m', default_value='0.15',
-                              description='Distance from tool0 to the marker tip along tool +Z'),
+                              description='Tip offset of the preinstalled marker along tool +Z, in metres'),
         DeclareLaunchArgument('lift_m', default_value='0.02',
                               description='Marker tip clearance above the paper, in metres'),
         # Horizontal drawing area in the Gazebo world. Positive Z lifts the tool.
