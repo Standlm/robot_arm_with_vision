@@ -1,5 +1,33 @@
 # UR3E arm Getting Started
 
+## Whiteboard to ROS simulation
+
+Run these commands from the robot repo root on a Linux x86-64 machine with a
+desktop session. On Debian or Ubuntu, install the build tools and Python venv
+support first if they're missing.
+
+```sh
+sudo apt install build-essential python3-venv
+```
+
+Then run this block. The Pixi install line only runs if Pixi is missing.
+
+```sh
+command -v pixi >/dev/null || curl -fsSL https://pixi.sh/install.sh | sh
+export PATH="$HOME/.pixi/bin:$PATH"
+python3 -m venv vision/.venv
+vision/.venv/bin/python -m pip install -r vision/requirements.txt
+vision/.venv/bin/python vision/run_pipeline.py
+```
+
+Click the board corners clockwise from the top left and press **s** to capture.
+The runner builds the ROS workspace, starts Gazebo and the drawing subscriber,
+and sends the drawing. Press **Ctrl+C** to stop the simulation. On later runs,
+only the last command is needed.
+
+For a saved image, add `--image /path/to/drawing.png` to the last command.
+See the [vision README](vision/README.md) for capture options and output files.
+
 Our lab contains two UR3e robot arms, each bolted in place on its own table.
 
 [The official documentation for using Universal Robot arms with ROS2 is
