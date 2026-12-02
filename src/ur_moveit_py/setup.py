@@ -24,6 +24,9 @@ setup(
     license='freeware',
     entry_points={
         'console_scripts': [
-            'move_arm = ur_moveit_py.move_arm:main'],
+            'move_arm = ur_moveit_py.move_arm:main',
+            'drawing_subscriber = ur_moveit_py.ros_connection.drawing_subscriber:main',
+            'drawing_publisher = ur_moveit_py.ros_connection.drawing_publisher:main',
+        ],
     },
 )

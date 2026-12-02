@@ -1,4 +1,6 @@
 """Publish one ROS 2 message per drawing."""
+import argparse
+import json
 from contextlib import contextmanager
 from time import monotonic, sleep
 
@@ -22,7 +24,7 @@ def drawing_publisher():
 
             def publish(payload, *, wait_for_subscriber=False):
                 message = DrawingPaths(strokes=[
-                    Stroke(points=[Point2D(x=float(x), y=float(y)) for x, y, _ in points])
+                    Stroke(points=[Point2D(x=float(point[0]), y=float(point[1])) for point in points])
                     for points in payload['strokes']
                 ])
                 message.header.frame_id = payload['frame_id']
@@ -45,3 +47,17 @@ def drawing_publisher():
             node.destroy_node()
     finally:
         rclpy.try_shutdown()
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Publish one drawing from a JSON file')
+    parser.add_argument('path', type=argparse.FileType('r'))
+    args = parser.parse_args()
+    with args.path:
+        payload = json.load(args.path)
+    with drawing_publisher() as publish:
+        publish(payload, wait_for_subscriber=True)
+
+
+if __name__ == '__main__':
+    main()

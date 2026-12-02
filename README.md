@@ -50,6 +50,16 @@ set_pixi_env` in each terminal if you're using Pixi on lab machines).
 pixi run sim
 ```
 
+### Follow a drawing in the UR3e simulation
+
+With `pixi run sim` running, start `pixi run drawing-sim` in a second
+terminal. The subscriber reads `/drawing_paths` and uses the running
+MoveIt instance to trace each stroke. The drawing message build needs a
+system C/C++ toolchain on Linux (for example, Debian's `build-essential`).
+
+See the [drawing integration guide](src/ur_moveit_py/ur_moveit_py/ros_connection/README.md)
+for a test path and the Python publisher API.
+
 ## Control
 
 Once you have started RViz and/or Gazebo, you'll launch another package to
