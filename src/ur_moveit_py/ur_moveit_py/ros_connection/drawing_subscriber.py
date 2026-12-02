@@ -9,9 +9,10 @@ from drawing_interfaces.msg import DrawingPaths
 from geometry_msgs.msg import Point, Pose, Quaternion
 from moveit_msgs.action import ExecuteTrajectory, MoveGroup
 from moveit_msgs.msg import (
-    Constraints, MoveItErrorCodes, OrientationConstraint, PositionConstraint,
+    CollisionObject, Constraints, MoveItErrorCodes, OrientationConstraint,
+    PlanningScene, PositionConstraint,
 )
-from moveit_msgs.srv import GetCartesianPath
+from moveit_msgs.srv import ApplyPlanningScene, GetCartesianPath
 from rclpy.action import ActionClient
 from rclpy.executors import ExternalShutdownException, SingleThreadedExecutor
 from rclpy.node import Node
@@ -39,6 +40,11 @@ class DrawingSubscriber(Node):
         self.move_group = ActionClient(self, MoveGroup, '/move_action')
         self.execute = ActionClient(self, ExecuteTrajectory, '/execute_trajectory')
         self.cartesian = self.create_client(GetCartesianPath, '/compute_cartesian_path')
+        self.add_gazebo_floor = self.declare_parameter('add_gazebo_floor', False).value
+        self.planning_scene = (
+            self.create_client(ApplyPlanningScene, '/apply_planning_scene')
+            if self.add_gazebo_floor else None
+        )
         qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.create_subscription(DrawingPaths, '/drawing_paths', self.on_drawing, qos)
         self.create_timer(0.1, self.start_next)
@@ -60,6 +66,7 @@ class DrawingSubscriber(Node):
         if (
             self.active or not self.pending or not self.cartesian.service_is_ready()
             or not self.move_group.server_is_ready() or not self.execute.server_is_ready()
+            or (self.planning_scene is not None and not self.planning_scene.service_is_ready())
         ):
             return
         self.active = True
@@ -71,6 +78,8 @@ class DrawingSubscriber(Node):
         # the vision publisher stamps messages with a wall clock.
         header = Header(frame_id=drawing.header.frame_id)
         try:
+            if self.planning_scene is not None:
+                await self.apply_gazebo_floor()
             for index, stroke in enumerate(drawing.strokes, start=1):
                 try:
                     await self.draw_stroke(header, stroke)
@@ -81,6 +90,22 @@ class DrawingSubscriber(Node):
             self.get_logger().error(f'Drawing failed: {error}')
         finally:
             self.active = False
+
+    async def apply_gazebo_floor(self):
+        # Leave 1 mm below world Z=0 so the fixed robot base can rest on the floor.
+        floor = CollisionObject(
+            header=Header(frame_id='world'),
+            id='gazebo_floor',
+            primitives=[SolidPrimitive(type=SolidPrimitive.BOX, dimensions=[5.0, 5.0, 0.1])],
+            primitive_poses=[Pose(position=Point(z=-0.051), orientation=Quaternion(w=1.0))],
+            operation=CollisionObject.ADD,
+        )
+        scene = PlanningScene(is_diff=True)
+        scene.robot_state.is_diff = True
+        scene.world.collision_objects = [floor]
+        result = await self.planning_scene.call_async(ApplyPlanningScene.Request(scene=scene))
+        if not result.success:
+            raise RuntimeError('MoveIt rejected the Gazebo floor collision object')
 
     def pose(self, point, z):
         return Pose(position=Point(x=point.x, y=point.y, z=z), orientation=self.orientation)

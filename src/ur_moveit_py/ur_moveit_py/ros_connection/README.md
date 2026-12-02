@@ -38,13 +38,14 @@ with drawing_publisher() as publish:
 
 `strokes` is a sequence of ordered point sequences. The first two values of
 each point are X and Y in meters from the drawing plane's bottom-left corner.
-X points right and Y points up. Existing three-value points are accepted and
+X and Y follow the drawing frame's axes. Existing three-value points are accepted and
 their third value is ignored. Split disconnected lines into separate strokes.
 
-The default drawing frame uses the position and axes in
-`board_calibration.json`, interpreted relative to `base_link`. Its positive
-Z points toward the robot. The subscriber's `drawing_z` parameter is the
-tool's contact height along that axis. If you already publish a calibrated TF
+The simulation drawing frame is horizontal at world Z=0 and starts at
+world X=-0.15 m, Y=0.25 m. Its positive Z points up. The launch sets
+`drawing_z` to 5 mm above the floor and adds the floor to MoveIt's planning
+scene for collision checking. The subscriber's `drawing_z` parameter is the
+tool height along the frame's Z axis. If you already publish a calibrated TF
 frame, run `ros2 run ur_moveit_py drawing_subscriber --ros-args -p use_sim_time:=true`
 from the sourced workspace and publish with that frame ID. For the code above,
 keep the publisher context open across drawings. The context manages its own
