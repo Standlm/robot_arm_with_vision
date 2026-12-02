@@ -5,9 +5,8 @@ name = "ur3e-control"
 platforms = ["linux-64"]
 version = "0.1.0"
 
-[activation.env]
-ROS_LOG_DIR = "/local/standlm/ros_logs"
-PIXI_CACHE_DIR = "/local/standlm/cache"
+[activation]
+scripts = ["scripts/ros-env.sh"]
 
 [tasks]
 # clean out old install files

@@ -3,10 +3,12 @@
 
 import time
 import json
+import os
 import rclpy
 import numpy as np
 
 from collections import deque
+from pathlib import Path
 from rclpy.node import Node
 from rclpy.logging import get_logger
 from moveit.planning import MoveItPy
@@ -138,7 +140,8 @@ def main(args=None):
         w=float(q[3])
     )
 
-    with open("/local/standlm/robotarm/board_calibration.json") as f:
+    project_root = Path(os.environ.get("PIXI_PROJECT_ROOT") or Path.cwd())
+    with (project_root / "board_calibration.json").open() as f:
         calibration = json.load(f)
 
     converter = DrawingToPoses(
