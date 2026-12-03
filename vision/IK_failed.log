@@ -1,0 +1,3 @@
+✨ Pixi task (ros): bash -c 'source "$PIXI_PROJECT_ROOT/install/local_setup.bash" && exec ros2 "$@"' ros2 run ur_moveit_py drawing_subscriber --ros-args -p use_sim_time:=false -p trajectory_controller:=scaled_joint_trajectory_controller -p tip_offset_m:=.15 -p drawing_z:=.05
+[INFO] [1796339979.764332454] [drawing_path_subscriber]: Waiting for drawings on /drawing_paths and for MoveIt
+[?25h
