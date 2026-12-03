@@ -3,8 +3,11 @@ import csv
 import json
 import math
 
+PAPER_WIDTH_M = 0.30
+PAPER_HEIGHT_M = 0.21
+
 #spacing_m=0.002,  # spacing between waypoints in meters, can be set to 0 for no spacing to increase speed.
-def export_robot_paths(paths, output, image_size, width_m=0.3, height_m=0.21,
+def export_robot_paths(paths, output, image_size, width_m=PAPER_WIDTH_M, height_m=PAPER_HEIGHT_M,
                        pen_z=0.0, lift_m=0.02, spacing_m=0.002,
                        frame_id='drawing_plane'):
     values = (width_m, height_m, lift_m, spacing_m)

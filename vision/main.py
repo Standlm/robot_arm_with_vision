@@ -6,7 +6,7 @@ import numpy as np
 import svgwrite
 
 from geometry_corection import reconstruct_shapes
-from robot_paths import export_robot_paths
+from robot_paths import PAPER_HEIGHT_M, PAPER_WIDTH_M, export_robot_paths
 
 OUTPUT = Path("outputs")
 WIDTH, HEIGHT = 1000, 700
@@ -84,8 +84,8 @@ def main():
     parser.add_argument('--camera', type=int, help='Camera index (default: search indices 0–4)')
     parser.add_argument('--output-dir', type=Path, default=OUTPUT)
     parser.add_argument('--once', action='store_true', help='Exit after one capture, or return status 1 if canceled')
-    parser.add_argument('--width-m', type=float, default=0.3)
-    parser.add_argument('--height-m', type=float, default=0.21)
+    parser.add_argument('--width-m', type=float, default=PAPER_WIDTH_M)
+    parser.add_argument('--height-m', type=float, default=PAPER_HEIGHT_M)
     parser.add_argument('--pen-z', type=float, default=0.0)
     parser.add_argument('--lift-m', type=float, default=0.02)
     parser.add_argument('--spacing-m', type=float, default=0.002)

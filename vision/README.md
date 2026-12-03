@@ -28,6 +28,12 @@ corner in Gazebo world coordinates in meters, and `--paper-yaw` to rotate
 the paper about world +Z in radians. The defaults are `(-0.15, 0.25, 0)`
 and zero rotation. These options set the coordinate frame used by MoveIt.
 
+Use `--paper-under-tool` to center the simulated paper below the arm's
+starting `tool0` position. The runner reads that position once before publishing
+the drawing and keeps the paper fixed in world coordinates. Combine this
+option with `--paper-z` and `--paper-yaw` to set the surface height and
+heading. Manual `--paper-x` and `--paper-y` are for fixed placement.
+
 The runner exports to `vision/outputs/`, builds the ROS workspace, starts
 Gazebo and the drawing subscriber, and publishes the new JSON via
 `ur_moveit_py drawing_publisher`. Watch the subscriber log for the execution
