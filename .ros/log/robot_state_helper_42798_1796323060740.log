@@ -1,0 +1,18 @@
+[INFO] [1796323060.752249939] [UR_Client_Library:]: Starting primary client pipeline
+[ERROR] [1796323060.752274411] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323070.752506038] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323080.752746448] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323090.752978923] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323100.753287122] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323110.753533705] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323120.753749279] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323130.754059947] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323140.754412190] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323150.754617492] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323160.754813828] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323170.755133187] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323180.755448098] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323190.755732520] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323200.755974448] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323210.756195232] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[INFO] [1796323219.417237057] [rclcpp]: signal_handler(SIGINT/SIGTERM)

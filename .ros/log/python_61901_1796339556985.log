@@ -1,0 +1,15 @@
+[INFO] [1796339559.234163980] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [1796339559.510631386] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[INFO] [1796339559.520572783] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[INFO] [1796339559.534071225] [spawner_joint_state_broadcaster]: Loaded io_and_status_controller
+[INFO] [1796339559.548652045] [spawner_joint_state_broadcaster]: Configured and activated io_and_status_controller
+[INFO] [1796339559.560314103] [spawner_joint_state_broadcaster]: Loaded speed_scaling_state_broadcaster
+[INFO] [1796339559.566313553] [spawner_joint_state_broadcaster]: Configured and activated speed_scaling_state_broadcaster
+[INFO] [1796339559.584576207] [spawner_joint_state_broadcaster]: Loaded force_torque_sensor_broadcaster
+[INFO] [1796339559.591764330] [spawner_joint_state_broadcaster]: Configured and activated force_torque_sensor_broadcaster
+[INFO] [1796339559.599798446] [spawner_joint_state_broadcaster]: Loaded tcp_pose_broadcaster
+[INFO] [1796339559.605816969] [spawner_joint_state_broadcaster]: Configured and activated tcp_pose_broadcaster
+[INFO] [1796339559.613873104] [spawner_joint_state_broadcaster]: Loaded ur_configuration_controller
+[INFO] [1796339559.619770030] [spawner_joint_state_broadcaster]: Configured and activated ur_configuration_controller
+[INFO] [1796339559.632066838] [spawner_joint_state_broadcaster]: Loaded scaled_joint_trajectory_controller
+[INFO] [1796339559.642176520] [spawner_joint_state_broadcaster]: Configured and activated scaled_joint_trajectory_controller

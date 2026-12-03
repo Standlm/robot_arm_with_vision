@@ -1,0 +1,14 @@
+[INFO] [1796338573.534157313] [UR_Client_Library:]: Starting primary client pipeline
+[WARN] [1796338575.292680217] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.292756976] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.292769916] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.292779312] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.292800118] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.292969692] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.292991885] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.293149028] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.293171582] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796338575.293182078] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[INFO] [1796338577.126008848] [robot_state_helper]: The robot is currently in mode RUNNING.
+[INFO] [1796338577.126082541] [robot_state_helper]: The robot is currently in safety mode NORMAL.
+[INFO] [1796338808.964444186] [rclcpp]: signal_handler(SIGINT/SIGTERM)

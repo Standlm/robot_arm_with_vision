@@ -1,0 +1,6 @@
+[INFO] [1796323577.565323905] [UR_Client_Library:]: Starting primary client pipeline
+[INFO] [1796323577.879413122] [dashboard_client]: Connecting to Dashboard Server at 192.168.56.101 with policy G5
+[INFO] [1796323577.879437964] [UR_Client_Library:]: DashboardClient created for host 192.168.56.101
+[INFO] [1796323577.880197059] [UR_Client_Library:]: Connected: Universal Robots Dashboard Server
+
+[INFO] [1796323863.983712534] [rclcpp]: signal_handler(SIGINT/SIGTERM)

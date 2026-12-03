@@ -1,0 +1,8 @@
+[INFO] [1796323233.863434974] [UR_Client_Library:]: Starting primary client pipeline
+[ERROR] [1796323233.863472941] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323243.863728315] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323253.864071841] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323263.864346933] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323273.864676255] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323283.864959709] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[INFO] [1796323284.722202978] [rclcpp]: signal_handler(SIGINT/SIGTERM)

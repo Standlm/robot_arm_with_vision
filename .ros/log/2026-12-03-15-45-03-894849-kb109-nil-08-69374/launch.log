@@ -1,0 +1,6 @@
+1796341503.8953993 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-15-45-03-894849-kb109-nil-08-69374
+1796341503.8954737 [INFO] [launch]: Default logging verbosity is set to INFO
+1796341503.9309015 [INFO] [wait_for_robot_description-1]: process started with pid [69423]
+1796341503.9734786 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796341503.9737093 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796341503.9797413 [ERROR] [wait_for_robot_description-1]: process has died [pid 69423, exit code -2, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/wait_for_robot_description --ros-args'].

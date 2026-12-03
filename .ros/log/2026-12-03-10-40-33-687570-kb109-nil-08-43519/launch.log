@@ -1,0 +1,49 @@
+1796323233.6880281 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-10-40-33-687570-kb109-nil-08-43519
+1796323233.6881135 [INFO] [launch]: Default logging verbosity is set to INFO
+1796323233.8468795 [INFO] [dashboard_client-2]: process started with pid [43528]
+1796323233.8470109 [INFO] [controller_stopper_node-4]: process started with pid [43532]
+1796323233.8471980 [INFO] [ros2_control_node-1]: process started with pid [43526]
+1796323233.8472493 [INFO] [robot_state_helper-3]: process started with pid [43530]
+1796323233.8472865 [INFO] [urscript_interface-5]: process started with pid [43534]
+1796323233.8473098 [INFO] [robot_state_publisher-6]: process started with pid [43549]
+1796323233.8473308 [INFO] [rviz2-7]: process started with pid [43555]
+1796323233.8473504 [INFO] [trajectory_until_node-8]: process started with pid [43558]
+1796323233.8473687 [INFO] [spawner-9]: process started with pid [43561]
+1796323233.8473873 [INFO] [spawner-10]: process started with pid [43563]
+1796323233.8712916 [robot_state_publisher-6] [INFO] [1796323233.871166099] [robot_state_publisher]: Robot initialized
+1796323233.9773643 [spawner-9] [INFO] [1796323233.977231229] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+1796323234.1935713 [rviz2-7] [INFO] [1796323234.193431011] [rviz2]: Stereo is NOT SUPPORTED
+1796323234.1937375 [rviz2-7] [INFO] [1796323234.193557451] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796323234.3362343 [rviz2-7] [INFO] [1796323234.336101165] [rviz2]: Stereo is NOT SUPPORTED
+1796323243.9853759 [spawner-9] [FATAL] [1796323243.985095724] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+1796323244.0368700 [spawner-10] [INFO] [1796323244.036674532] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+1796323244.1122885 [ERROR] [spawner-9]: process has died [pid 43561, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/spawner --controller-manager /controller_manager --controller-manager-timeout 10 joint_state_broadcaster io_and_status_controller speed_scaling_state_broadcaster force_torque_sensor_broadcaster tcp_pose_broadcaster ur_configuration_controller scaled_joint_trajectory_controller --ros-args'].
+1796323254.0466130 [spawner-10] [FATAL] [1796323254.046208670] [spawner_joint_trajectory_controller]: Could not contact service /controller_manager/list_controllers
+1796323254.2000246 [ERROR] [spawner-10]: process has died [pid 43563, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/spawner --controller-manager /controller_manager --controller-manager-timeout 10 --inactive joint_trajectory_controller forward_velocity_controller forward_position_controller forward_effort_controller force_mode_controller passthrough_trajectory_controller freedrive_mode_controller tool_contact_controller --ros-args'].
+1796323284.7223310 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796323284.7302263 [robot_state_publisher-6] [INFO] [1796323284.722101270] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796323284.7322042 [rviz2-7] [INFO] [1796323284.722201153] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796323284.8367655 [INFO] [robot_state_publisher-6]: process has finished cleanly [pid 43549]
+1796323284.8372521 [INFO] [trajectory_until_node-8]: process has finished cleanly [pid 43558]
+1796323285.0256495 [INFO] [rviz2-7]: process has finished cleanly [pid 43555]
+1796323285.8630826 [ERROR] [controller_stopper_node-4]: process has died [pid 43532, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/controller_stopper_node --ros-args -r __node:=controller_stopper --params-file /tmp/launch_params_r865d1xw --params-file /tmp/launch_params__nrag25q --params-file /tmp/launch_params_0rwx1cg3'].
+1796323289.7301595 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796323289.7316635 [ERROR] [robot_state_helper-3]: process[robot_state_helper-3] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796323289.7325778 [ERROR] [dashboard_client-2]: process[dashboard_client-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796323289.7334087 [ERROR] [ros2_control_node-1]: process[ros2_control_node-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796323289.7342429 [INFO] [urscript_interface-5]: sending signal 'SIGTERM' to process[urscript_interface-5]
+1796323289.7354579 [INFO] [robot_state_helper-3]: sending signal 'SIGTERM' to process[robot_state_helper-3]
+1796323289.7364697 [INFO] [dashboard_client-2]: sending signal 'SIGTERM' to process[dashboard_client-2]
+1796323289.7375536 [INFO] [ros2_control_node-1]: sending signal 'SIGTERM' to process[ros2_control_node-1]
+1796323294.7301168 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796323294.7312481 [ERROR] [robot_state_helper-3]: process[robot_state_helper-3] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796323294.7321534 [ERROR] [dashboard_client-2]: process[dashboard_client-2] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796323294.7329290 [INFO] [urscript_interface-5]: sending signal 'SIGKILL' to process[urscript_interface-5]
+1796323294.7340045 [ERROR] [ros2_control_node-1]: process[ros2_control_node-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796323294.7349520 [INFO] [robot_state_helper-3]: sending signal 'SIGKILL' to process[robot_state_helper-3]
+1796323294.7363334 [INFO] [dashboard_client-2]: sending signal 'SIGKILL' to process[dashboard_client-2]
+1796323294.7374048 [INFO] [ros2_control_node-1]: sending signal 'SIGKILL' to process[ros2_control_node-1]
+1796323294.7379680 [ERROR] [urscript_interface-5]: process has died [pid 43534, exit code -9, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/urscript_interface --ros-args --params-file /tmp/launch_params_fsxye9w5'].
+1796323294.7383499 [ERROR] [robot_state_helper-3]: process has died [pid 43530, exit code -9, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/robot_state_helper --ros-args -r __node:=ur_robot_state_helper --params-file /tmp/launch_params_wvwag59r --params-file /tmp/launch_params_n75uul0f'].
+1796323294.7389300 [ERROR] [dashboard_client-2]: process has died [pid 43528, exit code -9, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/dashboard_client --ros-args -r __node:=dashboard_client --params-file /tmp/launch_params_woyojv8w --params-file /tmp/launch_params_ytuc75f3'].
+1796323294.7395637 [ERROR] [ros2_control_node-1]: process has died [pid 43526, exit code -9, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/ros2_control_node --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_nzwcnayv'].

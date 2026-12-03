@@ -1,0 +1,52 @@
+1796324058.5945866 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-10-54-18-594094-kb109-nil-08-49715
+1796324058.5946608 [INFO] [launch]: Default logging verbosity is set to INFO
+1796324058.7432435 [INFO] [dashboard_client-2]: process started with pid [49721]
+1796324058.7433643 [INFO] [controller_stopper_node-4]: process started with pid [49725]
+1796324058.7435489 [INFO] [ros2_control_node-1]: process started with pid [49719]
+1796324058.7436011 [INFO] [robot_state_helper-3]: process started with pid [49723]
+1796324058.7436385 [INFO] [urscript_interface-5]: process started with pid [49727]
+1796324058.7436626 [INFO] [robot_state_publisher-6]: process started with pid [49729]
+1796324058.7436841 [INFO] [rviz2-7]: process started with pid [49731]
+1796324058.7437034 [INFO] [trajectory_until_node-8]: process started with pid [49733]
+1796324058.7437222 [INFO] [spawner-9]: process started with pid [49735]
+1796324058.7437413 [INFO] [spawner-10]: process started with pid [49737]
+1796324058.7796428 [robot_state_publisher-6] [INFO] [1796324058.779486740] [robot_state_publisher]: Robot initialized
+1796324058.8774717 [spawner-9] [INFO] [1796324058.877340483] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+1796324059.1111729 [rviz2-7] [INFO] [1796324059.111018307] [rviz2]: Stereo is NOT SUPPORTED
+1796324059.1113443 [rviz2-7] [INFO] [1796324059.111065941] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796324059.1251040 [rviz2-7] [INFO] [1796324059.125040554] [rviz2]: Stereo is NOT SUPPORTED
+1796324059.1285646 [spawner-9] [WARN] [1796324059.128514325] [spawner_joint_state_broadcaster]: Controller already loaded, skipping load_controller
+1796324059.1299682 [spawner-9] [ERROR] [1796324059.129846922] [spawner_joint_state_broadcaster]: Failed to configure controller
+1796324059.1906438 [spawner-10] [INFO] [1796324059.190522348] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+1796324059.2536247 [ERROR] [spawner-9]: process has died [pid 49735, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/spawner --controller-manager /controller_manager --controller-manager-timeout 10 joint_state_broadcaster io_and_status_controller speed_scaling_state_broadcaster force_torque_sensor_broadcaster tcp_pose_broadcaster ur_configuration_controller scaled_joint_trajectory_controller --ros-args'].
+1796324060.1954453 [spawner-10] [WARN] [1796324060.195120466] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796324060.2383676 [spawner-10] [WARN] [1796324060.238125413] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796324060.2443137 [spawner-10] [WARN] [1796324060.244000021] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796324060.2515113 [spawner-10] [WARN] [1796324060.251226934] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796324060.2584760 [spawner-10] [WARN] [1796324060.258134111] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796324062.3740971 [ERROR] [ros2_control_node-1]: process has died [pid 49719, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/ros2_control_node --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_ovqe474s'].
+1796324067.4029045 [INFO] [rviz2-7]: process has finished cleanly [pid 49731]
+1796324070.2604902 [spawner-10] [WARN] [1796324070.259963009] [spawner_joint_trajectory_controller]: Failed getting a result from calling /controller_manager/configure_controller in 10.0. (Attempt 1 of 3.)
+1796324074.5127952 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796324074.5199642 [robot_state_publisher-6] [INFO] [1796324074.512629719] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796324074.6737146 [INFO] [controller_stopper_node-4]: process has finished cleanly [pid 49725]
+1796324074.6814828 [INFO] [robot_state_publisher-6]: process has finished cleanly [pid 49729]
+1796324074.6843150 [INFO] [trajectory_until_node-8]: process has finished cleanly [pid 49733]
+1796324074.6942809 [INFO] [dashboard_client-2]: process has finished cleanly [pid 49721]
+1796324074.7545185 [INFO] [robot_state_helper-3]: process has finished cleanly [pid 49723]
+1796324075.7369180 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324076.6887734 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324077.4812112 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324077.7210343 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324078.4568734 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324078.7116630 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324078.9204564 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324079.1443570 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796324079.5201266 [ERROR] [spawner-10]: process[spawner-10] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796324079.5215459 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796324079.5221772 [INFO] [spawner-10]: sending signal 'SIGTERM' to process[spawner-10]
+1796324079.5241549 [INFO] [urscript_interface-5]: sending signal 'SIGTERM' to process[urscript_interface-5]
+1796324079.5323043 [ERROR] [spawner-10]: process has died [pid 49737, exit code -15, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/spawner --controller-manager /controller_manager --controller-manager-timeout 10 --inactive joint_trajectory_controller forward_velocity_controller forward_position_controller forward_effort_controller force_mode_controller passthrough_trajectory_controller freedrive_mode_controller tool_contact_controller --ros-args'].
+1796324084.5245123 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796324084.5258343 [INFO] [urscript_interface-5]: sending signal 'SIGKILL' to process[urscript_interface-5]
+1796324084.5320592 [ERROR] [urscript_interface-5]: process has died [pid 49727, exit code -9, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/urscript_interface --ros-args --params-file /tmp/launch_params_m47ju83f'].

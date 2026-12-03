@@ -1,0 +1,20 @@
+[INFO] [1796323556.496987445] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796323556.497036616] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796323556.534460709] [rviz2]: Stereo is NOT SUPPORTED
+[WARN] [1796323556.652316093] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2_moveit'. If this is due to multiple nodes with the same name then all logs for the logger named 'rviz2_moveit' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[ERROR] [1796323559.669774221] [rviz2_moveit.moveit.ros.motion_planning_frame]: Action server: /recognize_objects not available
+[INFO] [1796323559.684806908] [rviz2_moveit.moveit.ros.motion_planning_frame]: MoveGroup namespace changed: / -> . Reloading params.
+[WARN] [1796323559.731155352] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2_moveit'. If this is due to multiple nodes with the same name then all logs for the logger named 'rviz2_moveit' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[INFO] [1796323559.749735921] [rviz2_moveit.moveit.ros.rdf_loader]: Loaded robot model in 0.0190414 seconds
+[INFO] [1796323559.749758050] [rviz2_moveit.moveit.core.robot_model]: Loading robot model 'ur3e'...
+[INFO] [1796323559.749762610] [rviz2_moveit.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796323559.755314375] [rviz2_moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'ur_manipulator': 1 1 1 1 1 1
+[INFO] [1796323559.840810303] [rviz2_moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[INFO] [1796323559.841217157] [rviz2_moveit.moveit.ros.planning_scene_monitor]: Listening to '/monitored_planning_scene'
+[INFO] [1796323559.954634257] [interactive_marker_display_102659705850336]: Connected on namespace: /rviz_moveit_motion_planning_display/robot_interaction_interactive_marker_topic
+[INFO] [1796323559.957262220] [rviz2_moveit.moveit.ros.motion_planning_frame]: group ur_manipulator
+[INFO] [1796323559.957269112] [rviz2_moveit.moveit.ros.motion_planning_frame]: Constructing new MoveGroup connection for group 'ur_manipulator' in namespace ''
+[INFO] [1796323559.961698115] [rviz2_moveit.moveit.ros.move_group_interface]: Ready to take commands for planning group ur_manipulator.
+[INFO] [1796323559.993206675] [interactive_marker_display_102659705850336]: Sending request for interactive markers
+[INFO] [1796323560.024528735] [interactive_marker_display_102659705850336]: Service response received for initialization
+[INFO] [1796323624.761155429] [rclcpp]: signal_handler(SIGINT/SIGTERM)

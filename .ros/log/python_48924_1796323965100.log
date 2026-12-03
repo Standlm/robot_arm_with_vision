@@ -1,0 +1,7 @@
+[INFO] [1796323965.478275995] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[WARN] [1796323965.729489600] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796323965.741012837] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796323965.743247705] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796323965.745214935] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796323965.747102882] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[INFO] [1796323975.749958299] [spawner_joint_trajectory_controller]: KeyboardInterrupt received! Exiting....

@@ -1,0 +1,9 @@
+[INFO] [1796338822.720019551] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [1796338824.239129404] [spawner_joint_trajectory_controller]: Loaded joint_trajectory_controller
+[INFO] [1796338824.251086888] [spawner_joint_trajectory_controller]: Loaded forward_velocity_controller
+[INFO] [1796338824.261129665] [spawner_joint_trajectory_controller]: Loaded forward_position_controller
+[INFO] [1796338824.270915310] [spawner_joint_trajectory_controller]: Loaded forward_effort_controller
+[INFO] [1796338824.284947604] [spawner_joint_trajectory_controller]: Loaded force_mode_controller
+[INFO] [1796338824.295100919] [spawner_joint_trajectory_controller]: Loaded passthrough_trajectory_controller
+[INFO] [1796338824.304928712] [spawner_joint_trajectory_controller]: Loaded freedrive_mode_controller
+[INFO] [1796338824.316970286] [spawner_joint_trajectory_controller]: Loaded tool_contact_controller

@@ -1,0 +1,25 @@
+[INFO] [1796323233.865221118] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1796323233.866648702] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1796323233.867608352] [controller_manager]: update rate is 500 Hz
+[INFO] [1796323233.867616884] [controller_manager]: Overruns handling is : enabled
+[INFO] [1796323233.867619405] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1796323233.867649661] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1796323233.977586364] [controller_manager]: Received robot description from topic.
+[INFO] [1796323233.977622909] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1796323233.980329281] [controller_manager]: Loading hardware 'ur3e' 
+[INFO] [1796323233.982780822] [controller_manager]: Loaded hardware 'ur3e' from plugin 'ur_robot_driver/URPositionHardwareInterface'
+[INFO] [1796323233.982828113] [controller_manager]: Initialize hardware 'ur3e' 
+[INFO] [1796323233.985583880] [controller_manager]: Successful initialization of hardware 'ur3e'
+[INFO] [1796323233.986125682] [resource_manager]: 'configure' hardware 'ur3e' 
+[INFO] [1796323233.986131260] [URPositionHardwareInterface]: Starting ...please wait...
+[INFO] [1796323233.986139866] [URPositionHardwareInterface]: Initializing driver...
+[ERROR] [1796323233.986192876] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30004. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323243.986294470] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30004. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323253.986523858] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30004. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323263.986764365] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30004. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323273.986942967] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30004. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323283.987195975] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30004. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[INFO] [1796323284.722450934] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796323284.722584059] [controller_manager]: Shutdown request received....
+[INFO] [1796323284.722642828] [controller_manager]: Shutting down all controllers in the controller manager.
+[ERROR] [1796323293.987343640] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30004. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.

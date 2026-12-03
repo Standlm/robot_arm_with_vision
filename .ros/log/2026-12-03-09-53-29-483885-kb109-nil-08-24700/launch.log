@@ -1,0 +1,27 @@
+1796320409.4843566 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-09-53-29-483885-kb109-nil-08-24700
+1796320409.4844444 [INFO] [launch]: Default logging verbosity is set to INFO
+1796320409.6540768 [INFO] [dashboard_client-2]: process started with pid [24706]
+1796320409.6542265 [INFO] [controller_stopper_node-4]: process started with pid [24710]
+1796320409.6543932 [INFO] [ros2_control_node-1]: process started with pid [24704]
+1796320409.6544559 [INFO] [robot_state_helper-3]: process started with pid [24708]
+1796320409.6544933 [INFO] [urscript_interface-5]: process started with pid [24712]
+1796320409.6545172 [INFO] [robot_state_publisher-6]: process started with pid [24724]
+1796320409.6545372 [INFO] [trajectory_until_node-7]: process started with pid [24726]
+1796320409.6545570 [INFO] [spawner-8]: process started with pid [24728]
+1796320409.6545773 [INFO] [spawner-9]: process started with pid [24730]
+1796320409.6869547 [robot_state_publisher-6] [INFO] [1796320409.686826654] [robot_state_publisher]: Robot initialized
+1796320409.7725382 [ERROR] [dashboard_client-2]: process has died [pid 24706, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/dashboard_client --ros-args -r __node:=dashboard_client --params-file /tmp/launch_params_f4ej4o6f --params-file /tmp/launch_params_rv6d6lc8'].
+1796320409.7755337 [spawner-8] [INFO] [1796320409.775414954] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+1796320419.7856042 [spawner-8] [FATAL] [1796320419.785195635] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+1796320419.8425810 [spawner-9] [INFO] [1796320419.842363699] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+1796320419.9190271 [ERROR] [spawner-8]: process has died [pid 24728, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/spawner --controller-manager /controller_manager --controller-manager-timeout 10 joint_state_broadcaster io_and_status_controller speed_scaling_state_broadcaster force_torque_sensor_broadcaster tcp_pose_broadcaster ur_configuration_controller scaled_joint_trajectory_controller --ros-args'].
+1796320420.9199479 [ERROR] [ros2_control_node-1]: process has died [pid 24704, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/ros2_control_node --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_pmfwmpo2'].
+1796320429.8551834 [spawner-9] [FATAL] [1796320429.854686252] [spawner_joint_trajectory_controller]: Could not contact service /controller_manager/list_controllers
+1796320429.9916530 [ERROR] [spawner-9]: process has died [pid 24730, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/spawner --controller-manager /controller_manager --controller-manager-timeout 10 --inactive joint_trajectory_controller forward_velocity_controller forward_position_controller forward_effort_controller force_mode_controller passthrough_trajectory_controller freedrive_mode_controller tool_contact_controller --ros-args'].
+1796320439.7191234 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796320439.7253780 [robot_state_publisher-6] [INFO] [1796320439.718969522] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796320439.8308525 [INFO] [urscript_interface-5]: process has finished cleanly [pid 24712]
+1796320439.8324068 [INFO] [robot_state_helper-3]: process has finished cleanly [pid 24708]
+1796320439.8387077 [INFO] [robot_state_publisher-6]: process has finished cleanly [pid 24724]
+1796320439.8409982 [INFO] [trajectory_until_node-7]: process has finished cleanly [pid 24726]
+1796320440.8813083 [ERROR] [controller_stopper_node-4]: process has died [pid 24710, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/controller_stopper_node --ros-args -r __node:=controller_stopper --params-file /tmp/launch_params_5xicol1i --params-file /tmp/launch_params_98x9jocg --params-file /tmp/launch_params_ye1kdg7c'].

@@ -1,0 +1,28 @@
+1796320021.6274073 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-09-47-01-626856-kb109-nil-08-23419
+1796320021.6274695 [INFO] [launch]: Default logging verbosity is set to INFO
+1796320021.8229103 [INFO] [dashboard_client-2]: process started with pid [23425]
+1796320021.8230441 [INFO] [controller_stopper_node-4]: process started with pid [23430]
+1796320021.8232338 [INFO] [ros2_control_node-1]: process started with pid [23423]
+1796320021.8232882 [INFO] [robot_state_helper-3]: process started with pid [23427]
+1796320021.8233254 [INFO] [urscript_interface-5]: process started with pid [23432]
+1796320021.8233504 [INFO] [robot_state_publisher-6]: process started with pid [23453]
+1796320021.8233728 [INFO] [trajectory_until_node-7]: process started with pid [23455]
+1796320021.8233933 [INFO] [spawner-8]: process started with pid [23457]
+1796320021.8234138 [INFO] [spawner-9]: process started with pid [23459]
+1796320021.8576536 [robot_state_publisher-6] [INFO] [1796320021.857592729] [robot_state_publisher]: Robot initialized
+1796320021.9512258 [ERROR] [dashboard_client-2]: process has died [pid 23425, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/dashboard_client --ros-args -r __node:=dashboard_client --params-file /tmp/launch_params_6sb36uun --params-file /tmp/launch_params_531zq1ke'].
+1796320021.9668076 [spawner-8] [INFO] [1796320021.966761450] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+1796320028.3363304 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796320028.3463333 [robot_state_publisher-6] [INFO] [1796320028.336194705] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796320028.3466933 [spawner-8] [INFO] [1796320028.339805581] [spawner_joint_state_broadcaster]: KeyboardInterrupt received! Exiting....
+1796320028.3652315 [spawner-9] [INFO] [1796320028.365042748] [ros2_control_controller_spawner_joint_trajectory_controller]: KeyboardInterrupt received! Exiting....
+1796320028.3825884 [INFO] [spawner-9]: process has finished cleanly [pid 23459]
+1796320028.4484150 [INFO] [urscript_interface-5]: process has finished cleanly [pid 23432]
+1796320028.4489508 [INFO] [robot_state_helper-3]: process has finished cleanly [pid 23427]
+1796320028.4516270 [INFO] [robot_state_publisher-6]: process has finished cleanly [pid 23453]
+1796320028.4554853 [INFO] [trajectory_until_node-7]: process has finished cleanly [pid 23455]
+1796320028.4783273 [INFO] [spawner-8]: process has finished cleanly [pid 23457]
+1796320028.5443463 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796320028.7037368 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796320029.4979775 [ERROR] [controller_stopper_node-4]: process has died [pid 23430, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/controller_stopper_node --ros-args -r __node:=controller_stopper --params-file /tmp/launch_params_nbgkdflj --params-file /tmp/launch_params_g7h2lz6x --params-file /tmp/launch_params_wnav2vz9'].
+1796320033.1019187 [ERROR] [ros2_control_node-1]: process has died [pid 23423, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/ros2_control_node --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_c4hqm1sp'].

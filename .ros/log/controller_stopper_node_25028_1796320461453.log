@@ -1,0 +1,4 @@
+[INFO] [1796320461.462980776] [Controller stopper]: Waiting for switch controller service to come up on controller_manager/switch_controller
+[INFO] [1796320463.277387819] [Controller stopper]: Service available
+[INFO] [1796320463.277407585] [Controller stopper]: Waiting for list controllers service to come up on controller_manager/list_controllers
+[INFO] [1796320463.277418245] [Controller stopper]: Service available

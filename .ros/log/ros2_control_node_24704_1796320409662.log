@@ -1,0 +1,26 @@
+[INFO] [1796320409.677968078] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1796320409.680479153] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1796320409.681885186] [controller_manager]: update rate is 500 Hz
+[INFO] [1796320409.681897024] [controller_manager]: Overruns handling is : enabled
+[INFO] [1796320409.681903358] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1796320409.681963068] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1796320409.790512729] [controller_manager]: Received robot description from topic.
+[INFO] [1796320409.790547605] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1796320409.793917134] [controller_manager]: Loading hardware 'ur3e' 
+[INFO] [1796320409.797035136] [controller_manager]: Loaded hardware 'ur3e' from plugin 'ur_robot_driver/URPositionHardwareInterface'
+[INFO] [1796320409.797087632] [controller_manager]: Initialize hardware 'ur3e' 
+[INFO] [1796320409.799276923] [controller_manager]: Successful initialization of hardware 'ur3e'
+[INFO] [1796320409.799813298] [resource_manager]: 'configure' hardware 'ur3e' 
+[INFO] [1796320409.799817227] [URPositionHardwareInterface]: Starting ...please wait...
+[INFO] [1796320409.799823366] [URPositionHardwareInterface]: Initializing driver...
+[ERROR] [1796320409.800156984] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30004
+[ERROR] [1796320409.800193458] [UR_Client_Library:]: Caught exception Failed to connect to robot. Please check if the robot is booted and connected., while trying to initialize pipeline
+[ERROR] [1796320409.800198515] [UR_Client_Library:]: Failed to initialize RTDE client, retrying in 5 seconds
+[ERROR] [1796320414.800771630] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30004
+[ERROR] [1796320414.800860900] [UR_Client_Library:]: Caught exception Failed to connect to robot. Please check if the robot is booted and connected., while trying to initialize pipeline
+[ERROR] [1796320414.800879442] [UR_Client_Library:]: Failed to initialize RTDE client, retrying in 5 seconds
+[ERROR] [1796320419.801335646] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30004
+[ERROR] [1796320419.801399973] [UR_Client_Library:]: Caught exception Failed to connect to robot. Please check if the robot is booted and connected., while trying to initialize pipeline
+[INFO] [1796320419.801486675] [UR_Client_Library:]: Stopping primary client pipeline
+[FATAL] [1796320419.801508211] [URPositionHardwareInterface]: Failed to initialize RTDE client after 3 attempts
+[ERROR] [1796320419.801521978] [resource_manager]: Failed to 'configure' hardware 'ur3e'

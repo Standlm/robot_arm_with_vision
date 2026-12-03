@@ -1,0 +1,42 @@
+1796320461.2910190 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-09-54-21-290569-kb109-nil-08-25018
+1796320461.2910819 [INFO] [launch]: Default logging verbosity is set to INFO
+1796320461.4333591 [INFO] [dashboard_client-2]: process started with pid [25024]
+1796320461.4334729 [INFO] [controller_stopper_node-4]: process started with pid [25028]
+1796320461.4336450 [INFO] [ros2_control_node-1]: process started with pid [25022]
+1796320461.4336934 [INFO] [robot_state_helper-3]: process started with pid [25026]
+1796320461.4337273 [INFO] [urscript_interface-5]: process started with pid [25030]
+1796320461.4337506 [INFO] [robot_state_publisher-6]: process started with pid [25032]
+1796320461.4337704 [INFO] [rviz2-7]: process started with pid [25034]
+1796320461.4337897 [INFO] [trajectory_until_node-8]: process started with pid [25036]
+1796320461.4338090 [INFO] [spawner-9]: process started with pid [25038]
+1796320461.4338281 [INFO] [spawner-10]: process started with pid [25040]
+1796320461.4632671 [robot_state_publisher-6] [INFO] [1796320461.463188033] [robot_state_publisher]: Robot initialized
+1796320461.5546341 [spawner-10] [INFO] [1796320461.554503708] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+1796320462.0289822 [rviz2-7] [INFO] [1796320462.028828250] [rviz2]: Stereo is NOT SUPPORTED
+1796320462.0291479 [rviz2-7] [INFO] [1796320462.028926058] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796320462.1685469 [rviz2-7] [INFO] [1796320462.168416803] [rviz2]: Stereo is NOT SUPPORTED
+1796320463.3284857 [spawner-10] [INFO] [1796320463.328407409] [spawner_joint_trajectory_controller]: Loaded joint_trajectory_controller
+1796320463.3535724 [spawner-10] [INFO] [1796320463.353345238] [spawner_joint_trajectory_controller]: Loaded forward_velocity_controller
+1796320463.3754504 [spawner-10] [INFO] [1796320463.375240402] [spawner_joint_trajectory_controller]: Loaded forward_position_controller
+1796320463.3952186 [spawner-10] [INFO] [1796320463.395028532] [spawner_joint_trajectory_controller]: Loaded forward_effort_controller
+1796320463.4186068 [spawner-10] [INFO] [1796320463.418522385] [spawner_joint_trajectory_controller]: Loaded force_mode_controller
+1796320463.4344115 [spawner-10] [INFO] [1796320463.434336328] [spawner_joint_trajectory_controller]: Loaded passthrough_trajectory_controller
+1796320463.4444420 [spawner-10] [INFO] [1796320463.444368590] [spawner_joint_trajectory_controller]: Loaded freedrive_mode_controller
+1796320463.4525981 [spawner-10] [INFO] [1796320463.452531375] [spawner_joint_trajectory_controller]: Loaded tool_contact_controller
+1796320463.5245221 [spawner-9] [INFO] [1796320463.524331905] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+1796320463.5773492 [INFO] [spawner-10]: process has finished cleanly [pid 25040]
+1796320464.7924826 [spawner-9] [INFO] [1796320464.792410100] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+1796320464.8058517 [spawner-9] [INFO] [1796320464.805676508] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+1796320464.8187594 [spawner-9] [INFO] [1796320464.818617423] [spawner_joint_state_broadcaster]: Loaded io_and_status_controller
+1796320464.8310533 [spawner-9] [INFO] [1796320464.830953188] [spawner_joint_state_broadcaster]: Configured and activated io_and_status_controller
+1796320464.8425651 [spawner-9] [INFO] [1796320464.842468359] [spawner_joint_state_broadcaster]: Loaded speed_scaling_state_broadcaster
+1796320464.8483720 [spawner-9] [INFO] [1796320464.848296617] [spawner_joint_state_broadcaster]: Configured and activated speed_scaling_state_broadcaster
+1796320464.8564277 [spawner-9] [INFO] [1796320464.856314264] [spawner_joint_state_broadcaster]: Loaded force_torque_sensor_broadcaster
+1796320464.8623888 [spawner-9] [INFO] [1796320464.862332064] [spawner_joint_state_broadcaster]: Configured and activated force_torque_sensor_broadcaster
+1796320464.8724830 [spawner-9] [INFO] [1796320464.872402891] [spawner_joint_state_broadcaster]: Loaded tcp_pose_broadcaster
+1796320464.8784196 [spawner-9] [INFO] [1796320464.878383752] [spawner_joint_state_broadcaster]: Configured and activated tcp_pose_broadcaster
+1796320464.8864496 [spawner-9] [INFO] [1796320464.886347024] [spawner_joint_state_broadcaster]: Loaded ur_configuration_controller
+1796320464.8923960 [spawner-9] [INFO] [1796320464.892346139] [spawner_joint_state_broadcaster]: Configured and activated ur_configuration_controller
+1796320464.9023964 [spawner-9] [INFO] [1796320464.902300914] [spawner_joint_state_broadcaster]: Loaded scaled_joint_trajectory_controller
+1796320464.9125445 [spawner-9] [INFO] [1796320464.912488156] [spawner_joint_state_broadcaster]: Configured and activated scaled_joint_trajectory_controller
+1796320465.0340776 [INFO] [spawner-9]: process has finished cleanly [pid 25038]

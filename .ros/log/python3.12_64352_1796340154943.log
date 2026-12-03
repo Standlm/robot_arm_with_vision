@@ -1,0 +1,6 @@
+[INFO] [1796340154.985601128] [drawing_path_subscriber]: Waiting for drawings on /drawing_paths and for MoveIt
+[INFO] [1796340160.015691046] [drawing_path_subscriber]: Queued drawing in drawing_plane
+[INFO] [1796340160.075719240] [drawing_path_subscriber]: Drawing queued. Waiting for active scaled_joint_trajectory_controller
+[INFO] [1796340160.174815726] [drawing_path_subscriber]: Motion prerequisites ready. Starting drawing.
+[INFO] [1796340160.175061689] [drawing_path_subscriber]: Planning pen-up approach to tool0 at (0.199, 0.138, 0.270) m in drawing_plane
+[ERROR] [1796340161.176333461] [drawing_path_subscriber]: Drawing failed: Stroke 1: No collision-free IK solution found for tool0 at (0.199, 0.138, 0.270) m in drawing_plane. Check paper pose and tool orientation.

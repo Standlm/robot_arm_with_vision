@@ -1,0 +1,13 @@
+[INFO] [1796323060.749306724] [UR_Client_Library:]: Starting primary client pipeline
+[ERROR] [1796323060.749354146] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323070.749640486] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323080.749967921] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323090.750343789] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323100.750685189] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323110.751021244] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323120.751262278] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323130.751638227] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323140.751975543] [UR_Client_Library:]: Failed to connect to robot on IP 192.168.56.101:30001. Please check that the robot is booted and reachable on 192.168.56.101. Retrying in 10 seconds.
+[ERROR] [1796323150.752196116] [UR_Client_Library:]: Failed to establish connection for 192.168.56.101:30001 after 10 tries
+[INFO] [1796323150.752487891] [UR_Client_Library:]: Stopping primary client pipeline
+[ERROR] [1796323150.752548097] [Dashboard_Client]: Error raised during Dashboard Client startup: Failed to connect to robot. Please check if the robot is booted and connected.. Exiting dashboard client now.

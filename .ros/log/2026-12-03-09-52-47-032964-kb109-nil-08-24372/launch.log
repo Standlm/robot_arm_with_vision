@@ -1,0 +1,29 @@
+1796320367.0334311 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-09-52-47-032964-kb109-nil-08-24372
+1796320367.0335193 [INFO] [launch]: Default logging verbosity is set to INFO
+1796320367.1952560 [INFO] [dashboard_client-2]: process started with pid [24378]
+1796320367.1954086 [INFO] [controller_stopper_node-4]: process started with pid [24382]
+1796320367.1956294 [INFO] [ros2_control_node-1]: process started with pid [24376]
+1796320367.1956890 [INFO] [robot_state_helper-3]: process started with pid [24380]
+1796320367.1957257 [INFO] [urscript_interface-5]: process started with pid [24384]
+1796320367.1957500 [INFO] [robot_state_publisher-6]: process started with pid [24408]
+1796320367.1957707 [INFO] [trajectory_until_node-7]: process started with pid [24410]
+1796320367.1957905 [INFO] [spawner-8]: process started with pid [24412]
+1796320367.1958103 [INFO] [spawner-9]: process started with pid [24414]
+1796320367.2267330 [robot_state_publisher-6] [INFO] [1796320367.226580604] [robot_state_publisher]: Robot initialized
+1796320367.3083487 [ERROR] [dashboard_client-2]: process has died [pid 24378, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/dashboard_client --ros-args -r __node:=dashboard_client --params-file /tmp/launch_params_43f42w_f --params-file /tmp/launch_params_rcvd0uou'].
+1796320367.3155825 [spawner-8] [INFO] [1796320367.315526635] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+1796320377.3254249 [spawner-8] [FATAL] [1796320377.324970888] [spawner_joint_state_broadcaster]: Could not contact service /controller_manager/list_controllers
+1796320377.3824666 [spawner-9] [INFO] [1796320377.382255637] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+1796320377.4617593 [ERROR] [spawner-8]: process has died [pid 24412, exit code 1, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/spawner --controller-manager /controller_manager --controller-manager-timeout 10 joint_state_broadcaster io_and_status_controller speed_scaling_state_broadcaster force_torque_sensor_broadcaster tcp_pose_broadcaster ur_configuration_controller scaled_joint_trajectory_controller --ros-args'].
+1796320378.4587958 [ERROR] [ros2_control_node-1]: process has died [pid 24376, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/ros2_control_node --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params__78wv0ic'].
+1796320378.8708487 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796320378.8790333 [robot_state_publisher-6] [INFO] [1796320378.870696482] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796320378.8795676 [spawner-9] [INFO] [1796320378.873108384] [spawner_joint_trajectory_controller]: KeyboardInterrupt received! Exiting....
+1796320378.9868002 [INFO] [robot_state_helper-3]: process has finished cleanly [pid 24380]
+1796320378.9872177 [INFO] [robot_state_publisher-6]: process has finished cleanly [pid 24408]
+1796320378.9875891 [INFO] [urscript_interface-5]: process has finished cleanly [pid 24384]
+1796320378.9904938 [INFO] [trajectory_until_node-7]: process has finished cleanly [pid 24410]
+1796320379.0144773 [INFO] [spawner-9]: process has finished cleanly [pid 24414]
+1796320379.0708361 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796320379.8391037 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796320380.0189028 [ERROR] [controller_stopper_node-4]: process has died [pid 24382, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/controller_stopper_node --ros-args -r __node:=controller_stopper --params-file /tmp/launch_params_ow72ls67 --params-file /tmp/launch_params_pvtk5ebf --params-file /tmp/launch_params_ap5fca74'].

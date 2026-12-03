@@ -1,0 +1,49 @@
+1796322688.9221520 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-10-31-28-921631-kb109-nil-08-40293
+1796322688.9222217 [INFO] [launch]: Default logging verbosity is set to INFO
+1796322689.1023841 [INFO] [dashboard_client-2]: process started with pid [40299]
+1796322689.1025009 [INFO] [controller_stopper_node-4]: process started with pid [40303]
+1796322689.1026759 [INFO] [ros2_control_node-1]: process started with pid [40297]
+1796322689.1027260 [INFO] [robot_state_helper-3]: process started with pid [40301]
+1796322689.1027617 [INFO] [urscript_interface-5]: process started with pid [40305]
+1796322689.1027868 [INFO] [robot_state_publisher-6]: process started with pid [40307]
+1796322689.1028085 [INFO] [rviz2-7]: process started with pid [40309]
+1796322689.1028349 [INFO] [trajectory_until_node-8]: process started with pid [40311]
+1796322689.1028595 [INFO] [spawner-9]: process started with pid [40313]
+1796322689.1028824 [INFO] [spawner-10]: process started with pid [40315]
+1796322689.1353414 [robot_state_publisher-6] [INFO] [1796322689.135139112] [robot_state_publisher]: Robot initialized
+1796322689.2366748 [spawner-10] [INFO] [1796322689.236520413] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+1796322689.4878509 [spawner-10] [WARN] [1796322689.487729398] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796322689.4991937 [spawner-10] [WARN] [1796322689.499081272] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796322689.5018768 [spawner-10] [WARN] [1796322689.501756194] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796322689.5039060 [spawner-10] [WARN] [1796322689.503796946] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796322689.5058606 [spawner-10] [WARN] [1796322689.505783561] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+1796322689.5841281 [rviz2-7] [INFO] [1796322689.583954103] [rviz2]: Stereo is NOT SUPPORTED
+1796322689.5843041 [rviz2-7] [INFO] [1796322689.584075947] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796322689.6750920 [rviz2-7] [INFO] [1796322689.674951283] [rviz2]: Stereo is NOT SUPPORTED
+1796322691.6798484 [ERROR] [ros2_control_node-1]: process has died [pid 40297, exit code -6, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/ros2_control_node --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_qbu2x2ll'].
+1796322692.3512406 [INFO] [rviz2-7]: process has finished cleanly [pid 40309]
+1796322699.5077348 [spawner-10] [WARN] [1796322699.507278715] [spawner_joint_trajectory_controller]: Failed getting a result from calling /controller_manager/configure_controller in 10.0. (Attempt 1 of 3.)
+1796322705.2812979 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796322705.2886107 [robot_state_publisher-6] [INFO] [1796322705.281199260] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796322705.3249176 [spawner-9] [INFO] [1796322705.324679186] [ros2_control_controller_spawner_joint_state_broadcaster]: KeyboardInterrupt received! Exiting....
+1796322705.3431914 [INFO] [spawner-9]: process has finished cleanly [pid 40313]
+1796322705.4258473 [INFO] [controller_stopper_node-4]: process has finished cleanly [pid 40303]
+1796322705.4300869 [INFO] [robot_state_publisher-6]: process has finished cleanly [pid 40307]
+1796322705.4329731 [INFO] [trajectory_until_node-8]: process has finished cleanly [pid 40311]
+1796322705.4410408 [INFO] [dashboard_client-2]: process has finished cleanly [pid 40299]
+1796322705.5015912 [INFO] [robot_state_helper-3]: process has finished cleanly [pid 40301]
+1796322706.0749540 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322706.3304524 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322706.5300157 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322706.7290974 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322706.9062500 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322709.5106201 [spawner-10] [INFO] [1796322709.510128138] [spawner_joint_trajectory_controller]: KeyboardInterrupt received! Exiting....
+1796322709.6529450 [INFO] [spawner-10]: process has finished cleanly [pid 40315]
+1796322710.2890861 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796322710.2904046 [INFO] [urscript_interface-5]: sending signal 'SIGTERM' to process[urscript_interface-5]
+1796322711.8499668 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322713.0495882 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322715.0176291 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322715.2887812 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796322715.2899215 [INFO] [urscript_interface-5]: sending signal 'SIGKILL' to process[urscript_interface-5]
+1796322715.2942967 [ERROR] [urscript_interface-5]: process has died [pid 40305, exit code -9, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/urscript_interface --ros-args --params-file /tmp/launch_params_xxwjq81i'].

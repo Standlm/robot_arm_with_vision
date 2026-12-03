@@ -1,0 +1,3 @@
+[INFO] [1796323067.327534552] [drawing_path_subscriber]: Waiting for drawings on /drawing_paths and for MoveIt
+[INFO] [1796323073.492295007] [drawing_path_subscriber]: Queued drawing in drawing_plane
+[INFO] [1796323073.516508609] [drawing_path_subscriber]: Drawing queued. Waiting for all six UR3e positions on /joint_states, /compute_cartesian_path service, /compute_ik service, /move_action action, /execute_trajectory action, active scaled_joint_trajectory_controller

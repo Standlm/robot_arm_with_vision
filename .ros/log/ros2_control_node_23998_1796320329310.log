@@ -1,0 +1,252 @@
+[INFO] [1796320329.320570351] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1796320329.322216716] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1796320329.322969977] [controller_manager]: update rate is 500 Hz
+[INFO] [1796320329.322978528] [controller_manager]: Overruns handling is : enabled
+[INFO] [1796320329.322981562] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1796320329.323017822] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1796320329.447323656] [controller_manager]: Received robot description from topic.
+[INFO] [1796320329.447359777] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1796320329.451360730] [controller_manager]: Loading hardware 'ur3e' 
+[INFO] [1796320329.457317375] [controller_manager]: Loaded hardware 'ur3e' from plugin 'ur_robot_driver/URPositionHardwareInterface'
+[INFO] [1796320329.457386378] [controller_manager]: Initialize hardware 'ur3e' 
+[INFO] [1796320329.461533815] [controller_manager]: Successful initialization of hardware 'ur3e'
+[INFO] [1796320329.462412611] [resource_manager]: 'configure' hardware 'ur3e' 
+[INFO] [1796320329.462419538] [URPositionHardwareInterface]: Starting ...please wait...
+[INFO] [1796320329.462429299] [URPositionHardwareInterface]: Initializing driver...
+[ERROR] [1796320329.462852287] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30004
+[ERROR] [1796320329.462903934] [UR_Client_Library:]: Caught exception Failed to connect to robot. Please check if the robot is booted and connected., while trying to initialize pipeline
+[ERROR] [1796320329.462914249] [UR_Client_Library:]: Failed to initialize RTDE client, retrying in 5 seconds
+[INFO] [1796320332.398335333] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796320332.398456867] [controller_manager]: Shutdown request received....
+[INFO] [1796320332.398519374] [controller_manager]: Shutting down all controllers in the controller manager.
+[ERROR] [1796320334.464067642] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30004
+[ERROR] [1796320334.464197914] [UR_Client_Library:]: Caught exception Failed to connect to robot. Please check if the robot is booted and connected., while trying to initialize pipeline
+[ERROR] [1796320334.464235724] [UR_Client_Library:]: Failed to initialize RTDE client, retrying in 5 seconds
+[ERROR] [1796320339.464938256] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30004
+[ERROR] [1796320339.465054864] [UR_Client_Library:]: Caught exception Failed to connect to robot. Please check if the robot is booted and connected., while trying to initialize pipeline
+[INFO] [1796320339.465198567] [UR_Client_Library:]: Stopping primary client pipeline
+[FATAL] [1796320339.465234973] [URPositionHardwareInterface]: Failed to initialize RTDE client after 3 attempts
+[ERROR] [1796320339.465273030] [resource_manager]: Failed to 'configure' hardware 'ur3e'
+[INFO] [1796320339.465501590] [resource_manager]: 'shutdown' hardware 'ur3e' 
+[INFO] [1796320339.465583350] [URPositionHardwareInterface]: Stopping ...please wait...
+[INFO] [1796320339.465594982] [URPositionHardwareInterface]: System successfully stopped!
+[INFO] [1796320339.465605015] [resource_manager]: Successful 'shutdown' of hardware 'ur3e'
+[WARN] [1796320339.465613102] [controller_manager]: (hardware 'ur3e'): 'shoulder_pan_joint/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465652184] [controller_manager]: (hardware 'ur3e'): 'shoulder_pan_joint/velocity' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465667228] [controller_manager]: (hardware 'ur3e'): 'shoulder_pan_joint/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465679514] [controller_manager]: (hardware 'ur3e'): 'shoulder_lift_joint/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465692245] [controller_manager]: (hardware 'ur3e'): 'shoulder_lift_joint/velocity' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465703632] [controller_manager]: (hardware 'ur3e'): 'shoulder_lift_joint/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465715618] [controller_manager]: (hardware 'ur3e'): 'elbow_joint/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465726384] [controller_manager]: (hardware 'ur3e'): 'elbow_joint/velocity' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465744542] [controller_manager]: (hardware 'ur3e'): 'elbow_joint/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465758298] [controller_manager]: (hardware 'ur3e'): 'wrist_1_joint/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465769806] [controller_manager]: (hardware 'ur3e'): 'wrist_1_joint/velocity' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465781217] [controller_manager]: (hardware 'ur3e'): 'wrist_1_joint/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465792505] [controller_manager]: (hardware 'ur3e'): 'wrist_2_joint/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465804449] [controller_manager]: (hardware 'ur3e'): 'wrist_2_joint/velocity' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465816123] [controller_manager]: (hardware 'ur3e'): 'wrist_2_joint/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465827461] [controller_manager]: (hardware 'ur3e'): 'wrist_3_joint/position' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465839569] [controller_manager]: (hardware 'ur3e'): 'wrist_3_joint/velocity' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465851219] [controller_manager]: (hardware 'ur3e'): 'wrist_3_joint/effort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465862528] [controller_manager]: (hardware 'ur3e'): 'gpio/io_async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465873749] [controller_manager]: (hardware 'ur3e'): 'speed_scaling/target_speed_fraction_cmd' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465886274] [controller_manager]: (hardware 'ur3e'): 'speed_scaling/target_speed_fraction_async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465898396] [controller_manager]: (hardware 'ur3e'): 'resend_robot_program/resend_robot_program_cmd' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465909668] [controller_manager]: (hardware 'ur3e'): 'resend_robot_program/resend_robot_program_async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465921391] [controller_manager]: (hardware 'ur3e'): 'hand_back_control/hand_back_control_cmd' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465932529] [controller_manager]: (hardware 'ur3e'): 'hand_back_control/hand_back_control_async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465944861] [controller_manager]: (hardware 'ur3e'): 'payload/mass' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465957159] [controller_manager]: (hardware 'ur3e'): 'payload/cog.x' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465968291] [controller_manager]: (hardware 'ur3e'): 'payload/cog.y' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465979433] [controller_manager]: (hardware 'ur3e'): 'payload/cog.z' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.465995108] [controller_manager]: (hardware 'ur3e'): 'payload/payload_async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466006985] [controller_manager]: (hardware 'ur3e'): 'force_mode/task_frame_x' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466018693] [controller_manager]: (hardware 'ur3e'): 'force_mode/task_frame_y' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466030434] [controller_manager]: (hardware 'ur3e'): 'force_mode/task_frame_z' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466042222] [controller_manager]: (hardware 'ur3e'): 'force_mode/task_frame_rx' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466053669] [controller_manager]: (hardware 'ur3e'): 'force_mode/task_frame_ry' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466064403] [controller_manager]: (hardware 'ur3e'): 'force_mode/task_frame_rz' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466076024] [controller_manager]: (hardware 'ur3e'): 'force_mode/selection_vector_x' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466087594] [controller_manager]: (hardware 'ur3e'): 'force_mode/selection_vector_y' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466099134] [controller_manager]: (hardware 'ur3e'): 'force_mode/selection_vector_z' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466110425] [controller_manager]: (hardware 'ur3e'): 'force_mode/selection_vector_rx' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466203497] [controller_manager]: (hardware 'ur3e'): 'force_mode/selection_vector_ry' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466221353] [controller_manager]: (hardware 'ur3e'): 'force_mode/selection_vector_rz' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466237891] [controller_manager]: (hardware 'ur3e'): 'force_mode/wrench_x' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466250343] [controller_manager]: (hardware 'ur3e'): 'force_mode/wrench_y' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466261540] [controller_manager]: (hardware 'ur3e'): 'force_mode/wrench_z' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466273398] [controller_manager]: (hardware 'ur3e'): 'force_mode/wrench_rx' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466285234] [controller_manager]: (hardware 'ur3e'): 'force_mode/wrench_ry' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466296757] [controller_manager]: (hardware 'ur3e'): 'force_mode/wrench_rz' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466307979] [controller_manager]: (hardware 'ur3e'): 'force_mode/type' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466319616] [controller_manager]: (hardware 'ur3e'): 'force_mode/limits_x' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466334411] [controller_manager]: (hardware 'ur3e'): 'force_mode/limits_y' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466346957] [controller_manager]: (hardware 'ur3e'): 'force_mode/limits_z' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466358046] [controller_manager]: (hardware 'ur3e'): 'force_mode/limits_rx' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466369535] [controller_manager]: (hardware 'ur3e'): 'force_mode/limits_ry' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466381596] [controller_manager]: (hardware 'ur3e'): 'force_mode/limits_rz' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466393739] [controller_manager]: (hardware 'ur3e'): 'force_mode/force_mode_async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466405486] [controller_manager]: (hardware 'ur3e'): 'force_mode/disable_cmd' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466418718] [controller_manager]: (hardware 'ur3e'): 'force_mode/damping' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466432025] [controller_manager]: (hardware 'ur3e'): 'force_mode/gain_scaling' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466443608] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_0' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466456018] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_1' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466471454] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_2' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466483767] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_3' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466496446] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_4' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466508486] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_5' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466520315] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_6' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466540825] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_7' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466556015] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_8' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466567386] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_9' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466579522] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_10' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466590605] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_11' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466602118] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_12' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466613451] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_13' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466625491] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_14' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466636846] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_15' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466648469] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_16' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466659973] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_digital_output_cmd_17' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466671998] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_analog_output_cmd_0' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466683471] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_analog_output_cmd_1' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466694953] [controller_manager]: (hardware 'ur3e'): 'gpio/analog_output_domain_cmd' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466706162] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_voltage_cmd' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466718297] [controller_manager]: (hardware 'ur3e'): 'zero_ftsensor/zero_ftsensor_cmd' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466761173] [controller_manager]: (hardware 'ur3e'): 'zero_ftsensor/zero_ftsensor_async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466777463] [controller_manager]: (hardware 'ur3e'): 'freedrive_mode/async_success' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466790193] [controller_manager]: (hardware 'ur3e'): 'freedrive_mode/enable' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466802718] [controller_manager]: (hardware 'ur3e'): 'freedrive_mode/abort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466814700] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/transfer_state' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466826708] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/time_from_start' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466838370] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/abort' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466850368] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/trajectory_size' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466861722] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_positions_0' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466873782] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_positions_1' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466884792] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_positions_2' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466896533] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_positions_3' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466908649] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_positions_4' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466920402] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_positions_5' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466931773] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_velocities_0' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466946102] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_velocities_1' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466958200] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_velocities_2' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.466979158] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_velocities_3' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467003072] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_velocities_4' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467016128] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_velocities_5' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467030110] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_accelerations_0' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467041331] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_accelerations_1' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467053561] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_accelerations_2' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467073147] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_accelerations_3' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467085425] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_accelerations_4' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467096923] [controller_manager]: (hardware 'ur3e'): 'trajectory_passthrough/setpoint_accelerations_5' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467108015] [controller_manager]: (hardware 'ur3e'): 'tool_contact/tool_contact_set_state' command interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467119762] [controller_manager]: (hardware 'ur3e'): 'shoulder_pan_joint/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467131886] [controller_manager]: (hardware 'ur3e'): 'shoulder_pan_joint/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467155803] [controller_manager]: (hardware 'ur3e'): 'shoulder_pan_joint/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467172935] [controller_manager]: (hardware 'ur3e'): 'shoulder_lift_joint/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467184968] [controller_manager]: (hardware 'ur3e'): 'shoulder_lift_joint/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467196032] [controller_manager]: (hardware 'ur3e'): 'shoulder_lift_joint/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467207206] [controller_manager]: (hardware 'ur3e'): 'elbow_joint/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467218247] [controller_manager]: (hardware 'ur3e'): 'elbow_joint/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467229273] [controller_manager]: (hardware 'ur3e'): 'elbow_joint/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467240339] [controller_manager]: (hardware 'ur3e'): 'wrist_1_joint/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467251416] [controller_manager]: (hardware 'ur3e'): 'wrist_1_joint/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467262260] [controller_manager]: (hardware 'ur3e'): 'wrist_1_joint/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467284610] [controller_manager]: (hardware 'ur3e'): 'wrist_2_joint/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467329407] [controller_manager]: (hardware 'ur3e'): 'wrist_2_joint/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467344108] [controller_manager]: (hardware 'ur3e'): 'wrist_2_joint/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467358814] [controller_manager]: (hardware 'ur3e'): 'wrist_3_joint/position' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467370521] [controller_manager]: (hardware 'ur3e'): 'wrist_3_joint/velocity' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467381693] [controller_manager]: (hardware 'ur3e'): 'wrist_3_joint/effort' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467392520] [controller_manager]: (hardware 'ur3e'): 'speed_scaling/speed_scaling_factor' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467403646] [controller_manager]: (hardware 'ur3e'): 'tcp_fts_sensor/force.x' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467414792] [controller_manager]: (hardware 'ur3e'): 'tcp_fts_sensor/force.y' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467425785] [controller_manager]: (hardware 'ur3e'): 'tcp_fts_sensor/force.z' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467436366] [controller_manager]: (hardware 'ur3e'): 'tcp_fts_sensor/torque.x' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467453107] [controller_manager]: (hardware 'ur3e'): 'tcp_fts_sensor/torque.y' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467464639] [controller_manager]: (hardware 'ur3e'): 'tcp_fts_sensor/torque.z' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467475538] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467486247] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467497474] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467508292] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467518773] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_2' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467529511] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_2' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467540673] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_3' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467556509] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_3' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467567849] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_4' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467578482] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_4' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467601486] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_5' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467615765] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_5' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467626746] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_6' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467637603] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_6' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467648231] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_7' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467658823] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_7' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467669778] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_8' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467685293] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_8' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467696703] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_9' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467707428] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_9' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467718106] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_10' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467728759] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_10' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467739427] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_11' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467749860] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_11' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467760356] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_12' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467770842] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_12' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467785828] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_13' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467797178] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_13' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467807712] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_14' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467818067] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_14' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467828936] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_15' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467877601] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_15' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467894079] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_16' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467904919] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_16' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467915640] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_output_17' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467939059] [controller_manager]: (hardware 'ur3e'): 'gpio/digital_input_17' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467955185] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467966382] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467977372] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_2' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467988141] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_3' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.467998765] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_4' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468009496] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_5' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468020257] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_6' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468031102] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_7' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468041955] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_8' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468058179] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_9' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468069510] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_status_bit_10' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468080320] [controller_manager]: (hardware 'ur3e'): 'gpio/analog_io_type_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468092259] [controller_manager]: (hardware 'ur3e'): 'gpio/robot_status_bit_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468103167] [controller_manager]: (hardware 'ur3e'): 'gpio/analog_io_type_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468113977] [controller_manager]: (hardware 'ur3e'): 'gpio/robot_status_bit_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468125539] [controller_manager]: (hardware 'ur3e'): 'gpio/analog_io_type_2' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468144277] [controller_manager]: (hardware 'ur3e'): 'gpio/robot_status_bit_2' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468159240] [controller_manager]: (hardware 'ur3e'): 'gpio/analog_io_type_3' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468171041] [controller_manager]: (hardware 'ur3e'): 'gpio/robot_status_bit_3' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468187499] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_analog_input_type_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468200366] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_analog_input_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468211980] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_analog_input_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468223021] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_analog_output_0' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468234095] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_analog_input_type_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468244827] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_analog_input_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468255587] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_analog_input_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468282564] [controller_manager]: (hardware 'ur3e'): 'gpio/standard_analog_output_1' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468294945] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_output_voltage' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468310705] [controller_manager]: (hardware 'ur3e'): 'gpio/robot_mode' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468323869] [controller_manager]: (hardware 'ur3e'): 'gpio/safety_mode' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468335578] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_mode' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468347624] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_output_current' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468358940] [controller_manager]: (hardware 'ur3e'): 'gpio/tool_temperature' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468373388] [controller_manager]: (hardware 'ur3e'): 'system_interface/initialized' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468390072] [controller_manager]: (hardware 'ur3e'): 'gpio/program_running' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468401941] [controller_manager]: (hardware 'ur3e'): 'tcp_pose/position.x' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468412951] [controller_manager]: (hardware 'ur3e'): 'tcp_pose/position.y' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468423665] [controller_manager]: (hardware 'ur3e'): 'tcp_pose/position.z' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468468784] [controller_manager]: (hardware 'ur3e'): 'tcp_pose/orientation.x' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468482724] [controller_manager]: (hardware 'ur3e'): 'tcp_pose/orientation.y' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468494147] [controller_manager]: (hardware 'ur3e'): 'tcp_pose/orientation.z' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468505013] [controller_manager]: (hardware 'ur3e'): 'tcp_pose/orientation.w' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468516254] [controller_manager]: (hardware 'ur3e'): 'get_robot_software_version/get_version_major' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468534997] [controller_manager]: (hardware 'ur3e'): 'get_robot_software_version/get_version_minor' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468547771] [controller_manager]: (hardware 'ur3e'): 'get_robot_software_version/get_version_bugfix' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468559100] [controller_manager]: (hardware 'ur3e'): 'get_robot_software_version/get_version_build' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468570513] [controller_manager]: (hardware 'ur3e'): 'tool_contact/tool_contact_result' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[WARN] [1796320339.468581656] [controller_manager]: (hardware 'ur3e'): 'tool_contact/tool_contact_state' state interface not in available list. This should not happen (hint: multiple cleanup calls).
+[INFO] [1796320339.468664338] [controller_manager]: Shutting down the controller manager.

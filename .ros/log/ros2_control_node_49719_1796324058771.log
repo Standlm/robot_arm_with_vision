@@ -1,0 +1,21 @@
+[INFO] [1796324058.785786048] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1796324058.787224694] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1796324058.788900996] [controller_manager]: update rate is 500 Hz
+[INFO] [1796324058.788917100] [controller_manager]: Overruns handling is : enabled
+[INFO] [1796324058.788923130] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1796324058.788987486] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1796324059.113301673] [controller_manager]: Received robot description from topic.
+[INFO] [1796324059.113338465] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1796324059.116828348] [controller_manager]: Loading hardware 'ur3e' 
+[INFO] [1796324059.119979975] [controller_manager]: Loaded hardware 'ur3e' from plugin 'ur_robot_driver/URPositionHardwareInterface'
+[INFO] [1796324059.120036553] [controller_manager]: Initialize hardware 'ur3e' 
+[INFO] [1796324059.122820470] [controller_manager]: Successful initialization of hardware 'ur3e'
+[INFO] [1796324059.123366559] [resource_manager]: 'configure' hardware 'ur3e' 
+[INFO] [1796324059.123372634] [URPositionHardwareInterface]: Starting ...please wait...
+[INFO] [1796324059.123377468] [URPositionHardwareInterface]: Initializing driver...
+[WARN] [1796324059.123705203] [UR_Client_Library:]: Your system/user seems not to be setup for FIFO scheduling. We recommend using a lowlatency kernel with FIFO scheduling. See https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/doc/ur_client_library/doc/real_time.html for details.
+[INFO] [1796324059.213462196] [UR_Client_Library:]: Negotiated RTDE protocol version to 2.
+[INFO] [1796324059.213664147] [UR_Client_Library:]: Setting up RTDE communication with frequency 500.000000
+[INFO] [1796324059.220799656] [UR_Client_Library:]: Stopping primary client pipeline
+[FATAL] [1796324060.266263842] [URPositionHardwareInterface]: Variable 'speed_slider_mask' is currently controlled by another RTDE client. The input recipe can't be used as configured
+[ERROR] [1796324060.266316367] [resource_manager]: Failed to 'configure' hardware 'ur3e'

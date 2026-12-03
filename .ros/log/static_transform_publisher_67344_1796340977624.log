@@ -1,0 +1,4 @@
+[INFO] [1796340977.631737002] [static_transform_publisher_nbwPlJKGqFp2koGK]: Spinning until stopped - publishing transform
+translation: ('-0.130000', '-0.110000', '-0.100000')
+rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+from 'base_link' to 'drawing_plane'

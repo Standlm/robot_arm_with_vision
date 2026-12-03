@@ -1,0 +1,5 @@
+[INFO] [1796324036.350630110] [Controller stopper]: Waiting for switch controller service to come up on controller_manager/switch_controller
+[INFO] [1796324038.304161927] [Controller stopper]: Service available
+[INFO] [1796324038.304205516] [Controller stopper]: Waiting for list controllers service to come up on controller_manager/list_controllers
+[INFO] [1796324038.304245150] [Controller stopper]: Service available
+[INFO] [1796324162.591242577] [rclcpp]: signal_handler(SIGINT/SIGTERM)

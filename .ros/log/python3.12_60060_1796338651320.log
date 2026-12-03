@@ -1,0 +1,6 @@
+[INFO] [1796338651.366602291] [drawing_path_subscriber]: Waiting for drawings on /drawing_paths and for MoveIt
+[INFO] [1796338655.064033763] [drawing_path_subscriber]: Queued drawing in drawing_plane
+[INFO] [1796338655.156673462] [drawing_path_subscriber]: Drawing queued. Waiting for active scaled_joint_trajectory_controller
+[INFO] [1796338655.256598448] [drawing_path_subscriber]: Motion prerequisites ready. Starting drawing.
+[INFO] [1796338655.257551478] [drawing_path_subscriber]: Planning pen-up approach to tool0 at (0.199, 0.138, 0.120) m in drawing_plane
+[ERROR] [1796338655.261045015] [drawing_path_subscriber]: Drawing failed: Stroke 1: Pen-up IK failed for tool0 at (0.199, 0.138, 0.120) m in drawing_plane (MoveIt error -21)

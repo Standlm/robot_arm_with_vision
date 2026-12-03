@@ -1,0 +1,45 @@
+1796340455.9396608 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-15-27-35-939173-kb109-nil-08-65136
+1796340455.9397423 [INFO] [launch]: Default logging verbosity is set to INFO
+1796340455.9753199 [INFO] [wait_for_robot_description-1]: process started with pid [65139]
+1796340456.6388075 [INFO] [wait_for_robot_description-1]: process has finished cleanly [pid 65139]
+1796340456.6643522 [INFO] [move_group-2]: process started with pid [65155]
+1796340456.6644247 [INFO] [rviz2-3]: process started with pid [65157]
+1796340457.0240993 [rviz2-3] [INFO] [1796340457.023944787] [rviz2]: Stereo is NOT SUPPORTED
+1796340457.0241761 [rviz2-3] [INFO] [1796340457.023975439] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796340457.0609422 [rviz2-3] [INFO] [1796340457.060861376] [rviz2]: Stereo is NOT SUPPORTED
+1796340457.1373532 [rviz2-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class rviz_default_plugins::displays::InteractiveMarkerDisplay. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+1796340457.1374538 [rviz2-3]          at line 321 in /home/standlm/robot_arm_with_vision/.pixi/envs/default/include/class_loader/class_loader/class_loader_core.hpp
+1796340457.1385069 [rviz2-3] [WARN] [1796340457.138461143] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2_moveit'. If this is due to multiple nodes with the same name then all logs for the logger named 'rviz2_moveit' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+1796340460.1539564 [rviz2-3] [ERROR] [1796340460.153470807] [rviz2_moveit.moveit.ros.motion_planning_frame]: Action server: /recognize_objects not available
+1796340460.1739242 [rviz2-3] [INFO] [1796340460.173743981] [rviz2_moveit.moveit.ros.motion_planning_frame]: MoveGroup namespace changed: / -> . Reloading params.
+1796340460.2640224 [rviz2-3] [WARN] [1796340460.263861060] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2_moveit'. If this is due to multiple nodes with the same name then all logs for the logger named 'rviz2_moveit' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+1796340460.2818453 [rviz2-3] [INFO] [1796340460.281702104] [rviz2_moveit.moveit.ros.rdf_loader]: Loaded robot model in 0.0180858 seconds
+1796340460.2819293 [rviz2-3] [INFO] [1796340460.281719437] [rviz2_moveit.moveit.core.robot_model]: Loading robot model 'ur3e'...
+1796340460.2819529 [rviz2-3] [INFO] [1796340460.281721699] [rviz2_moveit.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+1796340460.2872186 [rviz2-3] [INFO] [1796340460.287105947] [rviz2_moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'ur_manipulator': 1 1 1 1 1 1
+1796340460.3293121 [rviz2-3] [INFO] [1796340460.329104288] [rviz2_moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+1796340460.3295321 [rviz2-3] [INFO] [1796340460.329482936] [rviz2_moveit.moveit.ros.planning_scene_monitor]: Listening to '/monitored_planning_scene'
+1796340460.4404671 [rviz2-3] [INFO] [1796340460.440319088] [interactive_marker_display_100795132517936]: Connected on namespace: /rviz_moveit_motion_planning_display/robot_interaction_interactive_marker_topic
+1796340460.4425871 [rviz2-3] [INFO] [1796340460.442498181] [rviz2_moveit.moveit.ros.motion_planning_frame]: group ur_manipulator
+1796340460.4426532 [rviz2-3] [INFO] [1796340460.442505558] [rviz2_moveit.moveit.ros.motion_planning_frame]: Constructing new MoveGroup connection for group 'ur_manipulator' in namespace ''
+1796340460.4474277 [rviz2-3] [INFO] [1796340460.447274252] [rviz2_moveit.moveit.ros.move_group_interface]: Ready to take commands for planning group ur_manipulator.
+1796340460.4485753 [rviz2-3] [INFO] [1796340460.448473379] [interactive_marker_display_100795132517936]: Sending request for interactive markers
+1796340460.4814293 [rviz2-3] [INFO] [1796340460.481293731] [interactive_marker_display_100795132517936]: Service response received for initialization
+1796340629.2342451 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796340629.2363441 [rviz2-3] [INFO] [1796340629.233802309] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796340629.2493865 [rviz2-3] [WARN] [1796340629.248985655] [interactive_marker_display_100795132517936]: Server not available while running, resetting
+1796340629.3505454 [rviz2-3] 
+1796340629.3506417 [rviz2-3] >>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+1796340629.3506634 [rviz2-3] This error state is being overwritten:
+1796340629.3506875 [rviz2-3] 
+1796340629.3507013 [rviz2-3]   'rcl node's context is invalid, at /home/runner/conda-bld/bld/rattler-build_ros-jazzy-rcl_1771185627/work/ros-jazzy-rcl/src/work/src/rcl/node.c:404'
+1796340629.3507152 [rviz2-3] 
+1796340629.3507302 [rviz2-3] with this new error message:
+1796340629.3507440 [rviz2-3] 
+1796340629.3507557 [rviz2-3]   'publisher's context is invalid, at /home/runner/conda-bld/bld/rattler-build_ros-jazzy-rcl_1771185627/work/ros-jazzy-rcl/src/work/src/rcl/publisher.c:423'
+1796340629.3507695 [rviz2-3] 
+1796340629.3508441 [rviz2-3] rcutils_reset_error() should be called after error handling to avoid this.
+1796340629.3509099 [rviz2-3] <<<
+1796340629.3511734 [rviz2-3] [INFO] [1796340629.351075091] [rviz2_moveit.moveit.ros.planning_scene_monitor]: Stopping planning scene monitor
+1796340629.4364600 [INFO] [move_group-2]: process has finished cleanly [pid 65155]
+1796340629.5411246 [INFO] [rviz2-3]: process has finished cleanly [pid 65157]

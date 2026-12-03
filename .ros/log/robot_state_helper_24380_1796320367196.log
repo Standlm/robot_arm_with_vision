@@ -1,0 +1,5 @@
+[INFO] [1796320367.208097911] [UR_Client_Library:]: Starting primary client pipeline
+[ERROR] [1796320367.208496085] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30001
+[INFO] [1796320367.208819761] [UR_Client_Library:]: Stopping primary client pipeline
+[ERROR] [1796320367.208831281] [robot_state_helper]: Failed to connect to robot. Please check if the robot is booted and connected.
+[INFO] [1796320378.871072588] [rclcpp]: signal_handler(SIGINT/SIGTERM)

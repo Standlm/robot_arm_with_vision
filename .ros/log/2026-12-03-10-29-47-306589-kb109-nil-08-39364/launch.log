@@ -1,0 +1,58 @@
+1796322587.3070619 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-10-29-47-306589-kb109-nil-08-39364
+1796322587.3071265 [INFO] [launch]: Default logging verbosity is set to INFO
+1796322587.4652877 [INFO] [dashboard_client-2]: process started with pid [39371]
+1796322587.4654174 [INFO] [controller_stopper_node-4]: process started with pid [39375]
+1796322587.4655979 [INFO] [ros2_control_node-1]: process started with pid [39369]
+1796322587.4656465 [INFO] [robot_state_helper-3]: process started with pid [39373]
+1796322587.4656832 [INFO] [urscript_interface-5]: process started with pid [39377]
+1796322587.4657073 [INFO] [robot_state_publisher-6]: process started with pid [39389]
+1796322587.4657283 [INFO] [rviz2-7]: process started with pid [39391]
+1796322587.4657483 [INFO] [trajectory_until_node-8]: process started with pid [39393]
+1796322587.4657674 [INFO] [spawner-9]: process started with pid [39395]
+1796322587.4657857 [INFO] [spawner-10]: process started with pid [39397]
+1796322587.4954813 [robot_state_publisher-6] [INFO] [1796322587.495364082] [robot_state_publisher]: Robot initialized
+1796322587.5994990 [spawner-9] [INFO] [1796322587.599346780] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+1796322587.8008306 [rviz2-7] [INFO] [1796322587.800696317] [rviz2]: Stereo is NOT SUPPORTED
+1796322587.8009794 [rviz2-7] [INFO] [1796322587.800740575] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796322587.9374573 [rviz2-7] [INFO] [1796322587.937370736] [rviz2]: Stereo is NOT SUPPORTED
+1796322589.3760586 [spawner-9] [INFO] [1796322589.375929156] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+1796322589.3917930 [spawner-9] [INFO] [1796322589.391465773] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+1796322589.4118865 [spawner-9] [INFO] [1796322589.411760468] [spawner_joint_state_broadcaster]: Loaded io_and_status_controller
+1796322589.4259596 [spawner-9] [INFO] [1796322589.425851044] [spawner_joint_state_broadcaster]: Configured and activated io_and_status_controller
+1796322589.4337673 [spawner-9] [INFO] [1796322589.433668464] [spawner_joint_state_broadcaster]: Loaded speed_scaling_state_broadcaster
+1796322589.4395483 [spawner-9] [INFO] [1796322589.439470952] [spawner_joint_state_broadcaster]: Configured and activated speed_scaling_state_broadcaster
+1796322589.4495132 [spawner-9] [INFO] [1796322589.449385204] [spawner_joint_state_broadcaster]: Loaded force_torque_sensor_broadcaster
+1796322589.4573796 [spawner-9] [INFO] [1796322589.457344456] [spawner_joint_state_broadcaster]: Configured and activated force_torque_sensor_broadcaster
+1796322589.4653754 [spawner-9] [INFO] [1796322589.465312102] [spawner_joint_state_broadcaster]: Loaded tcp_pose_broadcaster
+1796322589.4733026 [spawner-9] [INFO] [1796322589.473245068] [spawner_joint_state_broadcaster]: Configured and activated tcp_pose_broadcaster
+1796322589.4793925 [spawner-9] [INFO] [1796322589.479324947] [spawner_joint_state_broadcaster]: Loaded ur_configuration_controller
+1796322589.4852941 [spawner-9] [INFO] [1796322589.485262961] [spawner_joint_state_broadcaster]: Configured and activated ur_configuration_controller
+1796322589.4933801 [spawner-9] [INFO] [1796322589.493321525] [spawner_joint_state_broadcaster]: Loaded scaled_joint_trajectory_controller
+1796322589.5035603 [spawner-9] [INFO] [1796322589.503432691] [spawner_joint_state_broadcaster]: Configured and activated scaled_joint_trajectory_controller
+1796322589.5575869 [spawner-10] [INFO] [1796322589.557430483] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+1796322589.6250188 [INFO] [spawner-9]: process has finished cleanly [pid 39395]
+1796322589.8470032 [spawner-10] [INFO] [1796322589.846723459] [spawner_joint_trajectory_controller]: Loaded joint_trajectory_controller
+1796322589.8696251 [spawner-10] [INFO] [1796322589.869524239] [spawner_joint_trajectory_controller]: Loaded forward_velocity_controller
+1796322589.8775299 [spawner-10] [INFO] [1796322589.877390890] [spawner_joint_trajectory_controller]: Loaded forward_position_controller
+1796322589.8877985 [spawner-10] [INFO] [1796322589.887679365] [spawner_joint_trajectory_controller]: Loaded forward_effort_controller
+1796322589.8999135 [spawner-10] [INFO] [1796322589.899761063] [spawner_joint_trajectory_controller]: Loaded force_mode_controller
+1796322589.9173286 [spawner-10] [INFO] [1796322589.917252042] [spawner_joint_trajectory_controller]: Loaded passthrough_trajectory_controller
+1796322589.9274628 [spawner-10] [INFO] [1796322589.927379795] [spawner_joint_trajectory_controller]: Loaded freedrive_mode_controller
+1796322589.9355509 [spawner-10] [INFO] [1796322589.935467526] [spawner_joint_trajectory_controller]: Loaded tool_contact_controller
+1796322590.0604219 [INFO] [spawner-10]: process has finished cleanly [pid 39397]
+1796322690.6357002 [ERROR] [ros2_control_node-1]: process has died [pid 39369, exit code -11, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/controller_manager/ros2_control_node --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_t7sjbzxd'].
+1796322823.5544538 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796322823.5605104 [rviz2-7] [INFO] [1796322823.554194561] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796322823.5619636 [robot_state_publisher-6] [INFO] [1796322823.554277713] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796322823.6720159 [INFO] [controller_stopper_node-4]: process has finished cleanly [pid 39375]
+1796322823.6721945 [INFO] [robot_state_publisher-6]: process has finished cleanly [pid 39389]
+1796322823.6747737 [INFO] [trajectory_until_node-8]: process has finished cleanly [pid 39393]
+1796322823.6783288 [INFO] [dashboard_client-2]: process has finished cleanly [pid 39371]
+1796322823.7253652 [INFO] [robot_state_helper-3]: process has finished cleanly [pid 39373]
+1796322823.8257794 [INFO] [rviz2-7]: process has finished cleanly [pid 39391]
+1796322824.7552927 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796322828.5622520 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+1796322828.5638142 [INFO] [urscript_interface-5]: sending signal 'SIGTERM' to process[urscript_interface-5]
+1796322833.5670831 [ERROR] [urscript_interface-5]: process[urscript_interface-5] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'
+1796322833.5685365 [INFO] [urscript_interface-5]: sending signal 'SIGKILL' to process[urscript_interface-5]
+1796322833.5762730 [ERROR] [urscript_interface-5]: process has died [pid 39377, exit code -9, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/ur_robot_driver/urscript_interface --ros-args --params-file /tmp/launch_params_0o08m_62'].

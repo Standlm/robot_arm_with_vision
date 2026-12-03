@@ -1,0 +1,5 @@
+[INFO] [1796337759.338462398] [UR_Client_Library:]: Starting primary client pipeline
+[INFO] [1796337761.013442527] [robot_state_helper]: The robot is currently in mode RUNNING.
+[INFO] [1796337761.013483781] [robot_state_helper]: The robot is currently in safety mode NORMAL.
+[WARN] [1796337955.144457471] [UR_Client_Library:]: Failed to read from stream, reconnecting in 1 seconds...
+[INFO] [1796338558.190419918] [rclcpp]: signal_handler(SIGINT/SIGTERM)

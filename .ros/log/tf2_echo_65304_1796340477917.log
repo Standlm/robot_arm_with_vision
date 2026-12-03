@@ -1,0 +1,2 @@
+[INFO] [1796340477.925129326] [tf2_echo]: Waiting for transform base_link ->  tool0: Invalid frame ID "base_link" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1796340643.201326931] [rclcpp]: signal_handler(SIGINT/SIGTERM)

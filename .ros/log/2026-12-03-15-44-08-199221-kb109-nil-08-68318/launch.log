@@ -1,0 +1,6 @@
+1796341448.1997771 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-15-44-08-199221-kb109-nil-08-68318
+1796341448.1998553 [INFO] [launch]: Default logging verbosity is set to INFO
+1796341448.2823799 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796341448.2824621 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796341448.2827601 [INFO] [dashboard_client-2]: process started with pid [68364]
+1796341448.2828314 [INFO] [controller_stopper_node-4]: process started with pid [68368]

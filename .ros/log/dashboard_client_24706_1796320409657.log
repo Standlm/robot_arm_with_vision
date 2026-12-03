@@ -1,0 +1,4 @@
+[INFO] [1796320409.667216624] [UR_Client_Library:]: Starting primary client pipeline
+[ERROR] [1796320409.667401489] [UR_Client_Library:]: Failed to get address for ROBOT_IP:30001
+[INFO] [1796320409.667431986] [UR_Client_Library:]: Stopping primary client pipeline
+[ERROR] [1796320409.667438037] [Dashboard_Client]: Error raised during Dashboard Client startup: Failed to connect to robot. Please check if the robot is booted and connected.. Exiting dashboard client now.

@@ -1,0 +1,4 @@
+[INFO] [1796323332.253629692] [UR_Client_Library:]: Starting primary client pipeline
+[INFO] [1796323334.372433216] [robot_state_helper]: The robot is currently in mode RUNNING.
+[INFO] [1796323334.372607859] [robot_state_helper]: The robot is currently in safety mode NORMAL.
+[INFO] [1796323563.584595960] [rclcpp]: signal_handler(SIGINT/SIGTERM)

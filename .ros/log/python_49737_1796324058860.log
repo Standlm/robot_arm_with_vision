@@ -1,0 +1,7 @@
+[INFO] [1796324059.190522348] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[WARN] [1796324060.195120466] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796324060.238125413] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796324060.244000021] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796324060.251226934] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796324060.258134111] [spawner_joint_trajectory_controller]: Controller already loaded, skipping load_controller
+[WARN] [1796324070.259963009] [spawner_joint_trajectory_controller]: Failed getting a result from calling /controller_manager/configure_controller in 10.0. (Attempt 1 of 3.)
