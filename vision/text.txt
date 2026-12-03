@@ -1,0 +1,5 @@
+pixi run ros run ur_moveit_py drawing_subscriber --ros-args \
+  -p use_sim_time:=false \
+  -p trajectory_controller:=scaled_joint_trajectory_controller \
+  -p tip_offset_m:=MEASURED_OFFSET_M \
+  -p drawing_z:=POSITIVE_CLEARANCE_M
