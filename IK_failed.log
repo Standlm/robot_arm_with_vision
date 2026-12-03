@@ -1,0 +1,8 @@
+✨ Pixi task (ros): bash -c 'source "$PIXI_PROJECT_ROOT/install/local_setup.bash" && exec ros2 "$@"' ros2 run ur_moveit_py drawing_subscriber --ros-args -p use_sim_time:=false -p trajectory_controller:=scaled_joint_trajectory_controller -p tip_offset_m:=.15 -p drawing_z:=-.05
+[INFO] [1796338957.381874327] [drawing_path_subscriber]: Waiting for drawings on /drawing_paths and for MoveIt
+[INFO] [1796338962.376879982] [drawing_path_subscriber]: Queued drawing in drawing_plane
+[INFO] [1796338962.471565013] [drawing_path_subscriber]: Drawing queued. Waiting for active scaled_joint_trajectory_controller
+[INFO] [1796338962.571614940] [drawing_path_subscriber]: Motion prerequisites ready. Starting drawing.
+[INFO] [1796338962.572640976] [drawing_path_subscriber]: Planning pen-up approach to tool0 at (0.199, 0.138, 0.120) m in drawing_plane
+[ERROR] [1796338962.575299229] [drawing_path_subscriber]: Drawing failed: Stroke 1: Pen-up IK failed for tool0 at (0.199, 0.138, 0.120) m in drawing_plane (MoveIt error -21)
+[?25h
