@@ -1,0 +1,34 @@
+1796342132.0227690 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-15-55-32-022172-kb109-nil-08-70605
+1796342132.0228400 [INFO] [launch]: Default logging verbosity is set to INFO
+1796342132.0585380 [INFO] [wait_for_robot_description-1]: process started with pid [70650]
+1796342132.3782358 [INFO] [wait_for_robot_description-1]: process has finished cleanly [pid 70650]
+1796342132.4023979 [INFO] [move_group-2]: process started with pid [70899]
+1796342132.4024677 [INFO] [rviz2-3]: process started with pid [70901]
+1796342132.9308851 [rviz2-3] [INFO] [1796342132.930751926] [rviz2]: Stereo is NOT SUPPORTED
+1796342132.9309690 [rviz2-3] [INFO] [1796342132.930786321] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796342133.0105557 [rviz2-3] [INFO] [1796342133.010417146] [rviz2]: Stereo is NOT SUPPORTED
+1796342133.0558164 [rviz2-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class rviz_default_plugins::displays::InteractiveMarkerDisplay. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+1796342133.0559444 [rviz2-3]          at line 321 in /home/standlm/robot_arm_with_vision/.pixi/envs/default/include/class_loader/class_loader/class_loader_core.hpp
+1796342133.0570910 [rviz2-3] [WARN] [1796342133.057009945] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2_moveit'. If this is due to multiple nodes with the same name then all logs for the logger named 'rviz2_moveit' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+1796342135.9034395 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796342135.9038823 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+1796342135.9075093 [INFO] [rviz2-3]: sending signal 'SIGINT' to process[rviz2-3]
+1796342135.9084768 [INFO] [move_group-2]: sending signal 'SIGINT' to process[move_group-2]
+1796342135.9090695 [rviz2-3] [INFO] [1796342135.902995036] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796342135.9093246 [rviz2-3] [ERROR] [1796342135.903532536] [rviz2_moveit.moveit.ros.motion_planning_frame]: Action server: /recognize_objects not available
+1796342135.9099486 [rviz2-3] [INFO] [1796342135.909164666] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796342135.9209018 [rviz2-3] 
+1796342135.9210250 [rviz2-3] >>> [rcutils|error_handling.c:108] rcutils_set_error_state()
+1796342135.9210560 [rviz2-3] This error state is being overwritten:
+1796342135.9210796 [rviz2-3] 
+1796342135.9211054 [rviz2-3]   'rcl node's context is invalid, at /home/runner/conda-bld/bld/rattler-build_ros-jazzy-rcl_1771185627/work/ros-jazzy-rcl/src/work/src/rcl/node.c:404'
+1796342135.9211943 [rviz2-3] 
+1796342135.9212816 [rviz2-3] with this new error message:
+1796342135.9213762 [rviz2-3] 
+1796342135.9214649 [rviz2-3]   'the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at /home/runner/conda-bld/bld/rattler-build_ros-jazzy-rcl_1771185627/work/ros-jazzy-rcl/src/work/src/rcl/guard_condition.c:67'
+1796342135.9215741 [rviz2-3] 
+1796342135.9216747 [rviz2-3] rcutils_reset_error() should be called after error handling to avoid this.
+1796342135.9217823 [rviz2-3] <<<
+1796342135.9220877 [rviz2-3] [ERROR] [1796342135.921424540] [rviz2]: Could not load display config: failed to create guard condition: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at /home/runner/conda-bld/bld/rattler-build_ros-jazzy-rcl_1771185627/work/ros-jazzy-rcl/src/work/src/rcl/guard_condition.c:67
+1796342136.0567262 [INFO] [move_group-2]: process has finished cleanly [pid 70899]
+1796342137.0317817 [ERROR] [rviz2-3]: process has died [pid 70901, exit code -11, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/rviz2/rviz2 -d /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_moveit_config/config/moveit.rviz --ros-args -r __node:=rviz2_moveit --params-file /tmp/launch_params_p47drou5 --params-file /tmp/launch_params_ej4hvkqe --params-file /tmp/launch_params_0zwx_wca --params-file /tmp/launch_params_s4nzrodr --params-file /tmp/launch_params_75_d9qll --params-file /tmp/launch_params_emqbtah2 --params-file /tmp/launch_params_oypen53s'].

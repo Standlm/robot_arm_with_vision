@@ -1,0 +1,9 @@
+[INFO] [1796342149.761529811] [drawing_path_subscriber]: Queued drawing in drawing_plane
+[INFO] [1796342149.862821744] [drawing_path_subscriber]: Drawing queued. Waiting for TF from base_link to drawing_plane, all six UR3e positions on /joint_states, /compute_cartesian_path service, /compute_ik service, /move_action action, /execute_trajectory action, active scaled_joint_trajectory_controller
+[INFO] [1796342150.062498693] [drawing_path_subscriber]: Drawing queued. Waiting for all six UR3e positions on /joint_states, /compute_cartesian_path service, /compute_ik service, /move_action action, /execute_trajectory action, active scaled_joint_trajectory_controller
+[INFO] [1796342151.962648884] [drawing_path_subscriber]: Drawing queued. Waiting for /compute_cartesian_path service, /compute_ik service, /move_action action, /execute_trajectory action, active scaled_joint_trajectory_controller
+[INFO] [1796342152.062837636] [drawing_path_subscriber]: Drawing queued. Waiting for /move_action action, active scaled_joint_trajectory_controller
+[INFO] [1796342152.162590196] [drawing_path_subscriber]: Drawing queued. Waiting for active scaled_joint_trajectory_controller
+[INFO] [1796342152.262567336] [drawing_path_subscriber]: Motion prerequisites ready. Starting drawing.
+[INFO] [1796342152.262811326] [drawing_path_subscriber]: Planning pen-up approach to tool0 at (0.199, 0.138, 0.170) m in drawing_plane
+[ERROR] [1796342152.263523792] [drawing_path_subscriber]: Drawing failed: MoveIt could not transform the target tool0 at (0.199, 0.138, 0.170) m in drawing_plane. Check that MoveIt can see the paper TF publisher in its ROS domain.

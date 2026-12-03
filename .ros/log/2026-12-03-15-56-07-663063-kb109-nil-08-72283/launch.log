@@ -1,0 +1,28 @@
+1796342167.6636059 [INFO] [launch]: All log files can be found below /home/standlm/robot_arm_with_vision/.ros/log/2026-12-03-15-56-07-663063-kb109-nil-08-72283
+1796342167.6636786 [INFO] [launch]: Default logging verbosity is set to INFO
+1796342167.6985908 [INFO] [wait_for_robot_description-1]: process started with pid [72327]
+1796342168.1321468 [INFO] [wait_for_robot_description-1]: process has finished cleanly [pid 72327]
+1796342168.1622136 [INFO] [move_group-2]: process started with pid [72573]
+1796342168.1622767 [INFO] [rviz2-3]: process started with pid [72575]
+1796342168.6147494 [rviz2-3] [INFO] [1796342168.614553496] [rviz2]: Stereo is NOT SUPPORTED
+1796342168.6148298 [rviz2-3] [INFO] [1796342168.614590796] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+1796342168.6621604 [rviz2-3] [INFO] [1796342168.662001107] [rviz2]: Stereo is NOT SUPPORTED
+1796342168.7323480 [rviz2-3] Warning: class_loader.impl: SEVERE WARNING!!! A namespace collision has occurred with plugin factory for class rviz_default_plugins::displays::InteractiveMarkerDisplay. New factory will OVERWRITE existing one. This situation occurs when libraries containing plugins are directly linked against an executable (the one running right now generating this message). Please separate plugins out into their own library or just don't link against the library and use either class_loader::ClassLoader/MultiLibraryClassLoader to open.
+1796342168.7324376 [rviz2-3]          at line 321 in /home/standlm/robot_arm_with_vision/.pixi/envs/default/include/class_loader/class_loader/class_loader_core.hpp
+1796342168.7334964 [rviz2-3] [WARN] [1796342168.733412443] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2_moveit'. If this is due to multiple nodes with the same name then all logs for the logger named 'rviz2_moveit' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+1796342171.7497752 [rviz2-3] [ERROR] [1796342171.749296455] [rviz2_moveit.moveit.ros.motion_planning_frame]: Action server: /recognize_objects not available
+1796342171.7819049 [rviz2-3] [INFO] [1796342171.781516625] [rviz2_moveit.moveit.ros.motion_planning_frame]: MoveGroup namespace changed: / -> . Reloading params.
+1796342171.8664248 [rviz2-3] [WARN] [1796342171.866200962] [rcl.logging_rosout]: Publisher already registered for node name: 'rviz2_moveit'. If this is due to multiple nodes with the same name then all logs for the logger named 'rviz2_moveit' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+1796342171.8859220 [rviz2-3] [INFO] [1796342171.885769632] [rviz2_moveit.moveit.ros.rdf_loader]: Loaded robot model in 0.019986 seconds
+1796342171.8860099 [rviz2-3] [INFO] [1796342171.885787398] [rviz2_moveit.moveit.core.robot_model]: Loading robot model 'ur3e'...
+1796342171.8860302 [rviz2-3] [INFO] [1796342171.885790884] [rviz2_moveit.moveit.core.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+1796342171.8922143 [rviz2-3] [INFO] [1796342171.892084226] [rviz2_moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'ur_manipulator': 1 1 1 1 1 1
+1796342171.9316025 [WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+1796342171.9326313 [INFO] [rviz2-3]: sending signal 'SIGINT' to process[rviz2-3]
+1796342171.9329050 [INFO] [move_group-2]: sending signal 'SIGINT' to process[move_group-2]
+1796342171.9330623 [rviz2-3] [INFO] [1796342171.931522443] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796342171.9356520 [rviz2-3] [INFO] [1796342171.935536092] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+1796342172.0494206 [rviz2-3] [INFO] [1796342172.049243724] [rviz2_moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+1796342172.0496793 [rviz2-3] [ERROR] [1796342172.049624580] [rviz2_moveit.moveit.ros.planning_scene_display]: Exception caught executing main loop job: could not create subscription: rcl node's context is invalid, at /home/runner/conda-bld/bld/rattler-build_ros-jazzy-rcl_1771185627/work/ros-jazzy-rcl/src/work/src/rcl/node.c:404
+1796342172.0738089 [INFO] [move_group-2]: process has finished cleanly [pid 72573]
+1796342173.1603758 [ERROR] [rviz2-3]: process has died [pid 72575, exit code -11, cmd '/home/standlm/robot_arm_with_vision/.pixi/envs/default/lib/rviz2/rviz2 -d /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_moveit_config/config/moveit.rviz --ros-args -r __node:=rviz2_moveit --params-file /tmp/launch_params_repuymow --params-file /tmp/launch_params_g938cn3w --params-file /tmp/launch_params_3lclt57d --params-file /tmp/launch_params_oby_wwmp --params-file /tmp/launch_params_d70ps6v8 --params-file /tmp/launch_params_e0gg37ni --params-file /tmp/launch_params_v7xl4oqh'].

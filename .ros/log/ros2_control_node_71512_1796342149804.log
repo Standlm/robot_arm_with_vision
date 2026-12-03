@@ -1,0 +1,116 @@
+[INFO] [1796342149.821639656] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[INFO] [1796342149.823490204] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[INFO] [1796342149.824702295] [controller_manager]: update rate is 500 Hz
+[INFO] [1796342149.824711051] [controller_manager]: Overruns handling is : enabled
+[INFO] [1796342149.824713378] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[WARN] [1796342149.824752832] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[INFO] [1796342149.996701729] [controller_manager]: Received robot description from topic.
+[INFO] [1796342149.996731915] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[INFO] [1796342149.999648063] [controller_manager]: Loading hardware 'ur3e' 
+[INFO] [1796342150.002203500] [controller_manager]: Loaded hardware 'ur3e' from plugin 'ur_robot_driver/URPositionHardwareInterface'
+[INFO] [1796342150.002261929] [controller_manager]: Initialize hardware 'ur3e' 
+[INFO] [1796342150.006230852] [controller_manager]: Successful initialization of hardware 'ur3e'
+[INFO] [1796342150.006773026] [resource_manager]: 'configure' hardware 'ur3e' 
+[INFO] [1796342150.006778972] [URPositionHardwareInterface]: Starting ...please wait...
+[INFO] [1796342150.006784421] [URPositionHardwareInterface]: Initializing driver...
+[WARN] [1796342150.007075078] [UR_Client_Library:]: Your system/user seems not to be setup for FIFO scheduling. We recommend using a lowlatency kernel with FIFO scheduling. See https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/doc/ur_client_library/doc/real_time.html for details.
+[INFO] [1796342150.382301933] [UR_Client_Library:]: Negotiated RTDE protocol version to 2.
+[INFO] [1796342150.382510857] [UR_Client_Library:]: Setting up RTDE communication with frequency 500.000000
+[INFO] [1796342151.402712789] [UR_Client_Library:]: Starting primary client pipeline
+[INFO] [1796342151.926161568] [URPositionHardwareInterface]: Calibration checksum: 'calib_16756443741236045476'.
+[ERROR] [1796342151.926198655] [URPositionHardwareInterface]: The calibration parameters of the connected robot don't match the ones from the given kinematics config file. Please be aware that this can lead to critical inaccuracies of tcp positions. Use the ur_calibration tool to extract the correct calibration from the robot and pass that into the description. See [https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/blob/main/ur_calibration/README.md] for details.
+[INFO] [1796342151.926311537] [URPositionHardwareInterface]: System successfully started!
+[INFO] [1796342151.926320966] [resource_manager]: Successful 'configure' of hardware 'ur3e'
+[INFO] [1796342151.926364139] [resource_manager]: 'activate' hardware 'ur3e' 
+[INFO] [1796342151.926368813] [URPositionHardwareInterface]: Activating HW interface
+[INFO] [1796342151.926371717] [resource_manager]: Successful 'activate' of hardware 'ur3e'
+[INFO] [1796342151.926425429] [controller_manager]: Registering statistics for : ur3e
+[INFO] [1796342151.926493243] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[WARN] [1796342151.927095477] [UR_Client_Library:]: Your system/user seems not to be setup for FIFO scheduling. We recommend using a lowlatency kernel with FIFO scheduling. See https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/doc/ur_client_library/doc/real_time.html for details.
+[INFO] [1796342151.931598010] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[INFO] [1796342151.931636562] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1796342151.936874123] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_3h7rk1eb 
+[INFO] [1796342151.946591310] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[INFO] [1796342151.946631087] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1796342151.953932069] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[INFO] [1796342151.955128358] [controller_manager]: Successfully switched controllers!
+[INFO] [1796342151.958898185] [controller_manager]: Loading controller : 'io_and_status_controller' of type 'ur_controllers/GPIOController'
+[INFO] [1796342151.958927072] [controller_manager]: Loading controller 'io_and_status_controller'
+[INFO] [1796342151.963094176] [controller_manager]: Controller 'io_and_status_controller' node arguments: --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_3h7rk1eb 
+[WARN] [1796342151.981241331] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981361777] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981417543] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981516101] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981589815] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981686102] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981794951] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981850197] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[WARN] [1796342151.981877149] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0
+[INFO] [1796342151.982384918] [controller_manager]: Configuring controller: 'io_and_status_controller'
+[INFO] [1796342151.983965983] [controller_manager]: Activating controllers: [ io_and_status_controller ]
+[WARN] [1796342151.993576399] [controller_manager]: Overrun might occur, Total time : 8615.512 us (Expected < 2000.000 us) --> Read time : 76.706 us, Update time : 8535.016 us (Switch time : 8496.718 us (Switch chained mode time : 0.914 us, perform mode change time : 21.982 us, Activation time : 8471.183 us, Deactivation time : 0.447 us)), Write time : 3.790 us
+[INFO] [1796342151.993583167] [controller_manager]: Successfully switched controllers!
+[WARN] [1796342151.993616584] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 500 Hz. The loop took 8.721508 ms (missed cycles : 5).
+[INFO] [1796342151.997562360] [controller_manager]: Loading controller : 'speed_scaling_state_broadcaster' of type 'ur_controllers/SpeedScalingStateBroadcaster'
+[INFO] [1796342151.997578430] [controller_manager]: Loading controller 'speed_scaling_state_broadcaster'
+[INFO] [1796342151.997782220] [controller_manager]: Controller 'speed_scaling_state_broadcaster' node arguments: --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_3h7rk1eb 
+[INFO] [1796342152.003364491] [speed_scaling_state_broadcaster]: Loading UR SpeedScalingStateBroadcaster with tf_prefix: 
+[INFO] [1796342152.006033921] [controller_manager]: Configuring controller: 'speed_scaling_state_broadcaster'
+[INFO] [1796342152.006075158] [speed_scaling_state_broadcaster]: Publisher rate set to : 100.0 Hz
+[INFO] [1796342152.007471032] [controller_manager]: Activating controllers: [ speed_scaling_state_broadcaster ]
+[INFO] [1796342152.009004189] [controller_manager]: Successfully switched controllers!
+[INFO] [1796342152.012024889] [controller_manager]: Loading controller : 'force_torque_sensor_broadcaster' of type 'force_torque_sensor_broadcaster/ForceTorqueSensorBroadcaster'
+[INFO] [1796342152.012043433] [controller_manager]: Loading controller 'force_torque_sensor_broadcaster'
+[INFO] [1796342152.013250569] [controller_manager]: Controller 'force_torque_sensor_broadcaster' node arguments: --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_3h7rk1eb 
+[INFO] [1796342152.026059375] [controller_manager]: Configuring controller: 'force_torque_sensor_broadcaster'
+[INFO] [1796342152.028864447] [force_torque_sensor_broadcaster]: configure successful
+[INFO] [1796342152.031572799] [controller_manager]: Activating controllers: [ force_torque_sensor_broadcaster ]
+[INFO] [1796342152.033004954] [controller_manager]: Successfully switched controllers!
+[INFO] [1796342152.036214727] [controller_manager]: Loading controller : 'tcp_pose_broadcaster' of type 'pose_broadcaster/PoseBroadcaster'
+[INFO] [1796342152.036237601] [controller_manager]: Loading controller 'tcp_pose_broadcaster'
+[INFO] [1796342152.037046925] [controller_manager]: Controller 'tcp_pose_broadcaster' node arguments: --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_3h7rk1eb 
+[INFO] [1796342152.045911734] [controller_manager]: Configuring controller: 'tcp_pose_broadcaster'
+[INFO] [1796342152.049520959] [controller_manager]: Activating controllers: [ tcp_pose_broadcaster ]
+[INFO] [1796342152.051025197] [controller_manager]: Successfully switched controllers!
+[INFO] [1796342152.054571908] [controller_manager]: Loading controller : 'ur_configuration_controller' of type 'ur_controllers/URConfigurationController'
+[INFO] [1796342152.054585961] [controller_manager]: Loading controller 'ur_configuration_controller'
+[INFO] [1796342152.054754429] [controller_manager]: Controller 'ur_configuration_controller' node arguments: --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_3h7rk1eb 
+[INFO] [1796342152.066318409] [controller_manager]: Configuring controller: 'ur_configuration_controller'
+[INFO] [1796342152.069340951] [controller_manager]: Activating controllers: [ ur_configuration_controller ]
+[INFO] [1796342152.071100384] [controller_manager]: Successfully switched controllers!
+[INFO] [1796342152.074177813] [controller_manager]: Loading controller : 'scaled_joint_trajectory_controller' of type 'ur_controllers/ScaledJointTrajectoryController'
+[INFO] [1796342152.074200179] [controller_manager]: Loading controller 'scaled_joint_trajectory_controller'
+[INFO] [1796342152.074497027] [controller_manager]: Controller 'scaled_joint_trajectory_controller' node arguments: --ros-args --params-file /home/standlm/robot_arm_with_vision/.pixi/envs/default/share/ur_robot_driver/config/ur3e_update_rate.yaml --params-file /tmp/launch_params_3h7rk1eb 
+[INFO] [1796342152.081678731] [scaled_joint_trajectory_controller]: Using scaling state from the hardware from interface speed_scaling/speed_scaling_factor.
+[INFO] [1796342152.089704800] [controller_manager]: Configuring controller: 'scaled_joint_trajectory_controller'
+[INFO] [1796342152.089804565] [scaled_joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[INFO] [1796342152.089811959] [scaled_joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[INFO] [1796342152.089821411] [scaled_joint_trajectory_controller]: Using 'splines' interpolation method.
+[INFO] [1796342152.091079331] [scaled_joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[INFO] [1796342152.097477809] [controller_manager]: Activating controllers: [ scaled_joint_trajectory_controller ]
+[INFO] [1796342152.099207676] [controller_manager]: Successfully switched controllers!
+[INFO] [1796342152.517249479] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [1796342152.517359682] [controller_manager]: Shutdown request received....
+[INFO] [1796342152.517397765] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1796342152.517438830] [controller_manager]: Deactivating controller 'scaled_joint_trajectory_controller'
+[INFO] [1796342152.517522386] [controller_manager]: Shutting down controller 'scaled_joint_trajectory_controller'
+[INFO] [1796342152.518034168] [controller_manager]: Deactivating controller 'ur_configuration_controller'
+[INFO] [1796342152.518070095] [controller_manager]: Shutting down controller 'ur_configuration_controller'
+[INFO] [1796342152.518238259] [controller_manager]: Deactivating controller 'tcp_pose_broadcaster'
+[INFO] [1796342152.518276146] [controller_manager]: Shutting down controller 'tcp_pose_broadcaster'
+[INFO] [1796342152.518406663] [controller_manager]: Deactivating controller 'force_torque_sensor_broadcaster'
+[INFO] [1796342152.518434393] [controller_manager]: Shutting down controller 'force_torque_sensor_broadcaster'
+[INFO] [1796342152.518547678] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[INFO] [1796342152.518619672] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1796342152.518718677] [controller_manager]: Deactivating controller 'speed_scaling_state_broadcaster'
+[INFO] [1796342152.518740757] [controller_manager]: Shutting down controller 'speed_scaling_state_broadcaster'
+[INFO] [1796342152.518813562] [controller_manager]: Deactivating controller 'io_and_status_controller'
+[INFO] [1796342152.539458014] [controller_manager]: Shutting down controller 'io_and_status_controller'
+[INFO] [1796342152.539543181] [resource_manager]: 'deactivate' hardware 'ur3e' 
+[INFO] [1796342152.539549474] [resource_manager]: Successful 'deactivate' of hardware 'ur3e'
+[INFO] [1796342152.539552486] [resource_manager]: 'shutdown' hardware 'ur3e' 
+[INFO] [1796342152.539556245] [URPositionHardwareInterface]: Stopping ...please wait...
+[INFO] [1796342152.549016194] [UR_Client_Library:]: Stopping primary client pipeline
+[INFO] [1796342154.390712209] [URPositionHardwareInterface]: System successfully stopped!
+[INFO] [1796342154.390761291] [resource_manager]: Successful 'shutdown' of hardware 'ur3e'
+[INFO] [1796342154.391010742] [controller_manager]: Shutting down the controller manager.

@@ -1,0 +1,8 @@
+[INFO] [1796342167.816745215] [drawing_path_subscriber]: Queued drawing in drawing_plane
+[INFO] [1796342167.918418369] [drawing_path_subscriber]: Drawing queued. Waiting for TF from base_link to drawing_plane, all six UR3e positions on /joint_states, /compute_cartesian_path service, /compute_ik service, /move_action action, /execute_trajectory action, active scaled_joint_trajectory_controller
+[INFO] [1796342168.018074413] [drawing_path_subscriber]: Drawing queued. Waiting for all six UR3e positions on /joint_states, /compute_cartesian_path service, /compute_ik service, /move_action action, /execute_trajectory action, active scaled_joint_trajectory_controller
+[INFO] [1796342168.518159867] [drawing_path_subscriber]: Drawing queued. Waiting for all six UR3e positions on /joint_states, active scaled_joint_trajectory_controller
+[INFO] [1796342171.318189160] [drawing_path_subscriber]: Drawing queued. Waiting for active scaled_joint_trajectory_controller
+[INFO] [1796342171.619602050] [drawing_path_subscriber]: Motion prerequisites ready. Starting drawing.
+[INFO] [1796342171.620675093] [drawing_path_subscriber]: Planning pen-up approach to tool0 at (0.199, 0.138, 0.170) m in drawing_plane
+[INFO] [1796342171.637490400] [drawing_path_subscriber]: Planned the first pen-up approach successfully

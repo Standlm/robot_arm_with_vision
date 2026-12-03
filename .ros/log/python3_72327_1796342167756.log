@@ -1,0 +1,2 @@
+[INFO] [1796342167.804179070] [wait_for_robot_description]: Waiting for message on /robot_description.
+[INFO] [1796342168.012039223] [wait_for_robot_description]: Received message on /robot_description. Shutting down.
