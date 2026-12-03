@@ -93,6 +93,55 @@ pixi run ros run ur_moveit_py drawing_subscriber --ros-args \
   -p drawing_z:=0.0
 ```
 
+### Sharpie setup with the paper 10 cm below the tip
+
+Use these commands when the Sharpie extends 0.15 m along `tool0` +Z and
+points straight down along `base_link` −Z at the starting pose. The
+example uses the paper origin from the physical run logs, with X/Y at
+`(-0.13, -0.11)` m and the paper axes aligned with `base_link`. Use
+your measured X/Y and rotation if the paper is placed differently.
+
+With the driver running, read the Z value on the `Translation` line,
+then stop the echo with Ctrl+C.
+
+```bash
+export ROS_DOMAIN_ID=3
+pixi run ros run tf2_ros tf2_echo base_link tool0
+```
+
+Stop any previous publisher for `drawing_plane`. Start the new static
+transform in a dedicated terminal. The calculation subtracts 0.15 m
+from `tool0` to the tip and 0.10 m from the tip to the paper.
+
+```bash
+export ROS_DOMAIN_ID=3
+printf 'Enter tool0 Z in meters: '
+read -r TOOL0_Z
+PAPER_Z=$(awk -v z="$TOOL0_Z" 'BEGIN { printf "%.6f", z - 0.25 }')
+
+pixi run ros run tf2_ros static_transform_publisher \
+  --x -0.13 --y -0.11 --z "$PAPER_Z" \
+  --qx 0 --qy 0 --qz 0 --qw 1 \
+  --frame-id base_link --child-frame-id drawing_plane
+```
+
+Restart the subscriber in its own terminal. The paper surface is at
+Z = 0 in `drawing_plane`, so the contact setting is `drawing_z:=0.0`.
+
+```bash
+export ROS_DOMAIN_ID=3
+pixi run ros run ur_moveit_py drawing_subscriber --ros-args \
+  -p use_sim_time:=false \
+  -p trajectory_controller:=scaled_joint_trajectory_controller \
+  -p tip_offset_m:=0.15 \
+  -p drawing_z:=0.0
+```
+
+Check the first pen-up pose in MoveIt with collision checking enabled
+before publishing. With the example X/Y, the first target in the
+subscriber log was about 7.4 cm from the base origin in XY and failed IK
+at the logged approach height.
+
 ## Verify ROS discovery before publishing
 
 In the fourth terminal, run these checks while the driver, MoveIt, and
