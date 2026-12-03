@@ -1,8 +1,15 @@
-# Run the drawing pipeline on the physical UR3e
+#Extract calibration yml
 
-Run these steps from the repository root on the Linux x86-64 lab PC. `vision/run_pipeline.py` starts Gazebo, and `pixi run control-hw` runs the joint-motion demo. The drawing workflow uses the UR driver, MoveIt, and `drawing_subscriber`. This sequence has been checked against the repository and UR launch documentation and still needs validation on the physical arm.
+pixi run ros2 launch ur_calibration calibration_correction.launch.py \
+  robot_ip:=ROBOT_IP \
+  target_filename:="$HOME/ur3e_calibration.yaml"
 
-## 1. Build and capture
+
+Make sure to export 
+
+```bash
+export ROS_DOMAIN_ID=3
+```
 
 With Pixi installed, run:
 
@@ -23,7 +30,7 @@ Stop any simulation or mock driver running in the same ROS domain. With a traine
 ```bash
 pixi run ros2 launch ur_robot_driver ur_control.launch.py \
   ur_type:=ur3e robot_ip:=ROBOT_IP headless_mode:=true \
-  kinematics_params_file:=/path/to/calibration.yaml launch_rviz:=false
+  kinematics_params_file:="$HOME/ur3e_calibration.yaml" launch_rviz:=false
 ```
 
 In a second terminal, run:
