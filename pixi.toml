@@ -12,18 +12,21 @@ scripts = ["scripts/ros-env.sh"]
 # clean out old install files
 clean = "rm -rf install/ log/ build/"
 # build package: necessary if you change launch files or other configs
-# don't forget to "source install/setup.sh" after building (control-sim and control-hw do this for you)
 build = "colcon build --base-paths src --symlink-install"
+# Run ROS CLI commands against the workspace after building, e.g. pixi run ros node list.
+ros = "bash -c 'source \"$PIXI_PROJECT_ROOT/install/local_setup.bash\" && exec ros2 \"$@\"' ros2"
 # launch RVIz and driver for mock hardware (launch this before control-sim for viz without physics)
 mock = "ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=0.0.0.0 use_mock_hardware:=true launch_rviz:=true"
 # launch gazebo for physics simulation (uses gazebo drivers for UR - don't need to run driver or mock)
 sim = 'ros2 launch ur_simulation_gz ur_sim_moveit.launch.py ur_type:=ur3e moveit_launch_file:="$PIXI_PROJECT_ROOT/src/ur_moveit_py/launch/gazebo_moveit.launch.py"'
 # Connect drawing paths to MoveIt in the running simulation.
-drawing-sim = { cmd = "bash -c 'source install/setup.bash && ros2 launch ur_moveit_py drawing_sim.launch.py'", depends-on = ["build"] }
+drawing-sim = { cmd = "bash -c 'source \"$PIXI_PROJECT_ROOT/install/local_setup.bash\" && exec ros2 launch ur_moveit_py drawing_sim.launch.py \"$@\"' drawing-sim", depends-on = ["build"] }
 # launch driver for robot hardware (launch this before control-hw)
 driver = "ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.56.101 headless_mode:=true"
 # launch minimal working example; runs src/ur_moveit_py/ur_moveit_py/move_arm.py
 control-sim = { cmd = "bash -c 'source install/setup.bash && ros2 launch ur_moveit_py move_arm.launch.py'", depends-on = ["build"] }
+# For the physical drawing publisher and subscriber, follow Running_on_physical.md.
+# This task launches the separate MoveItPy example.
 control-hw = { cmd = "bash -c 'source install/setup.bash && ros2 launch ur_moveit_py move_arm.launch.py use_sim_time:=false'", depends-on = ["build"] }
 # launch moveit GUI
 moveit = "ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur3e"

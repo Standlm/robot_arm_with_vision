@@ -1,15 +1,11 @@
-#Extract calibration yml
+# Drawing on the physical UR3e
 
-pixi run ros2 launch ur_calibration calibration_correction.launch.py \
-  robot_ip:=ROBOT_IP \
-  target_filename:="$HOME/ur3e_calibration.yaml"
+Run the commands from the repository root in fresh Ubuntu terminals so Pixi
+provides ROS 2 Jazzy. **Set `ROS_DOMAIN_ID=3` in every terminal**, including
+the driver, MoveIt, TF, subscriber, publisher, and any terminal used to inspect
+the ROS graph.
 
-
-Make sure to export 
-
-```bash
-export ROS_DOMAIN_ID=3
-```
+## 1. Prepare a drawing
 
 With Pixi installed, run:
 
@@ -25,45 +21,108 @@ Click the source drawing’s corners clockwise from the top left, then press **s
 
 ## 2. Start the hardware driver and MoveIt
 
-Stop any simulation or mock driver running in the same ROS domain. With a trained lab operator, put the UR3e in Remote Control mode and confirm its IP address. In one terminal, replace `ROBOT_IP` and `/path/to/calibration.yaml` with the selected arm’s IP and factory calibration YAML path. [UR headless operation](https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/jazzy/doc/ur_robot_driver/ur_robot_driver/doc/operation_modes.html) · [UR calibration setup](https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/jazzy/doc/ur_robot_driver/ur_robot_driver/doc/installation/robot_setup.html)
+Stop any simulation or mock driver running in the same ROS domain. With a trained lab operator, put the UR3e in Remote Control mode and confirm its IP is `192.168.56.101`. Start the driver in one terminal. [UR headless operation](https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/jazzy/doc/ur_robot_driver/ur_robot_driver/doc/operation_modes.html)
 
 ```bash
-pixi run ros2 launch ur_robot_driver ur_control.launch.py \
-  ur_type:=ur3e robot_ip:=ROBOT_IP headless_mode:=true \
-  kinematics_params_file:="$HOME/ur3e_calibration.yaml" launch_rviz:=false
+export ROS_DOMAIN_ID=3
+pixi run driver
 ```
+
+`pixi run driver` runs this command in the Pixi ROS environment:
+
+```bash
+ros2 launch ur_robot_driver ur_control.launch.py ur_type:=ur3e robot_ip:=192.168.56.101 headless_mode:=true
+```
+
+The factory calibration YAML is optional for starting the driver and
+checking ROS discovery. For physical drawing, use the arm's factory
+calibration to improve the robot model's tool pose accuracy. If you have the
+export for this arm, pass it as
+`kinematics_params_file:="$HOME/ur3e_calibration.yaml"` when launching the
+driver. [UR calibration setup](https://docs.universal-robots.com/Universal_Robots_ROS2_Documentation/jazzy/doc/ur_robot_driver/ur_robot_driver/doc/installation/robot_setup.html)
 
 In a second terminal, run:
 
 ```bash
+export ROS_DOMAIN_ID=3
 pixi run moveit
 ```
 
+### If ROS waits for the controller manager
+
+Leave the driver running and the drawing publisher stopped. Confirm that
+you set `ROS_DOMAIN_ID=3` before starting the driver. In another Ubuntu
+terminal, run these checks. They do not command motion.
+
+```bash
+export ROS_DOMAIN_ID=3
+pixi run ros2 node list --no-daemon
+pixi run ros2 control list_controllers -c /controller_manager
+```
+
+- If `/controller_manager` is missing or the list command keeps waiting
+  for `/controller_manager/list_controllers`, check the driver terminal
+  for the first startup or robot connection error.
+- If the list returns but `scaled_joint_trajectory_controller` is missing
+  or inactive, check the driver's controller startup messages.
+- If the controller is active and the drawing subscriber still waits,
+  check its full `Drawing queued. Waiting for …` line. The subscriber also
+  checks for fresh joint states and the required MoveIt services and actions.
+
 ## 3. Calibrate the paper and start the subscriber
+
+Assume the marker tip starts directly above the center of the paper. Use
+its projection onto the paper as the XY reference. For paper width `W`
+and height `H`, the center is `(W/2, H/2)` in `drawing_plane`. For the
+default 0.30 × 0.21 m drawing area, that is `(0.15, 0.105)` m. Locate the
+frame origin by moving half the width left and half the height down along
+the paper axes from that reference. Measure the paper surface height
+separately from the tip's starting height.
 
 Establish a TF frame named `drawing_plane` relative to the robot. Put its origin at the physical paper’s bottom-left corner, with +X right, +Y toward the top of the paper, and +Z away from the surface. Measure the marker tip’s offset along `tool0` +Z. Add the table and nearby fixtures to the MoveIt planning scene and account for the mounted marker and holder in collision checking. The simulator offsets are specific to Gazebo. [Drawing integration guide](src/ur_moveit_py/ur_moveit_py/ros_connection/README.md)
 
 In a third terminal, with the calibrated TF running, check that `scaled_joint_trajectory_controller` is active. Replace `MEASURED_OFFSET_M` with the measured offset in meters. `drawing_z:=0.0` assumes that the calibrated frame’s Z=0 is the paper surface. For the first hardware pass, set `drawing_z` to a measured positive clearance and use a short test stroke at low pendant speed.
 
 ```bash
-pixi shell
-source install/setup.bash
-ros2 control list_controllers
-ros2 run ur_moveit_py drawing_subscriber --ros-args \
+export ROS_DOMAIN_ID=3
+pixi run ros control list_controllers
+pixi run ros run ur_moveit_py drawing_subscriber --ros-args \
   -p use_sim_time:=false \
   -p trajectory_controller:=scaled_joint_trajectory_controller \
   -p tip_offset_m:=MEASURED_OFFSET_M \
   -p drawing_z:=0.0
 ```
 
+## Verify ROS discovery before publishing
+
+In the fourth terminal, run these checks while the driver, MoveIt, and
+subscriber are running:
+
+```bash
+export ROS_DOMAIN_ID=3
+pixi run ros node list --no-daemon
+pixi run ros interface show drawing_interfaces/msg/DrawingPaths
+pixi run ros topic info /drawing_paths --verbose --no-daemon
+```
+
+The node list should include `/move_group` and `/drawing_path_subscriber`.
+In the topic output, look for `Subscription count: 1` and
+`Node name: drawing_path_subscriber` under the subscription details. This
+confirms registration without publishing a drawing or moving the arm.
+
+If ROS reports `Unknown topic '/drawing_paths'`, check the subscriber
+terminal for startup errors and confirm it was launched with
+`ROS_DOMAIN_ID=3`. If the interface check fails, review the output from
+`pixi run build`. `Publisher count: 0` is expected between drawings because
+the publisher exits after sending.
+
 ## 4. Publish the drawing
 
 **Publishing can start motion as soon as the subscriber is ready.** With the area clear and the operator at the pendant, publish from a fourth terminal:
 
 ```bash
-pixi shell
-source install/setup.bash
-ros2 run ur_moveit_py drawing_publisher vision/outputs/drawing_paths.json
+export ROS_DOMAIN_ID=3
+pixi run ros run ur_moveit_py drawing_publisher vision/outputs/drawing_paths.json
 ```
 
 Watch the subscriber terminal for `Executed drawing with … strokes` or `Drawing queued. Waiting for …`.

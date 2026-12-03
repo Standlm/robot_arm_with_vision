@@ -25,6 +25,9 @@ The runner builds the ROS workspace, starts Gazebo and the drawing subscriber,
 and sends the drawing. The subscriber assumes a marker is already mounted
 with its tip 15 cm from `tool0` and waits for fresh joint states before drawing.
 Press **Ctrl+C** to stop the simulation. On later runs, only the last command is needed.
+To inspect the running ROS graph from a second terminal, copy the
+`pixi run ros topic info` command printed by the runner. It includes the
+simulation's ROS domain ID and localhost discovery setting.
 
 For a saved image, add `--image /path/to/drawing.png` to the last command.
 See the [vision README](vision/README.md) for capture options and output files.
@@ -85,6 +88,8 @@ With `pixi run sim` running, start `pixi run drawing-sim` in a second
 terminal. The subscriber reads `/drawing_paths` and uses the running
 MoveIt instance to trace each stroke. The drawing message build needs a
 system C/C++ toolchain on Linux (for example, Debian's `build-essential`).
+Use fresh terminals without sourcing `/opt/ros/*/setup.bash` so these
+commands use the Pixi ROS 2 Jazzy environment.
 
 See the [drawing integration guide](src/ur_moveit_py/ur_moveit_py/ros_connection/README.md)
 for a test path and the Python publisher API.
@@ -149,6 +154,10 @@ description from the messages published by the UR driver.
 
 ## Running on Robot Hardware
 
+For the physical drawing publisher and subscriber, follow the
+[physical UR3e setup](Running_on_physical.md). Set the same ROS domain in
+every terminal, including the driver, MoveIt, and ROS CLI terminals.
+
 Once you have tested and validated your control code in simulation, including
 checking there are no collisions with the table, you can run your code on the
 robot arm.
@@ -159,7 +168,7 @@ and related safety considerations, reach out to a professor or TA if not).
 
 Make sure the area and table top are clear of humans and other fragile things.
 
-Then you can run the control code on hardware with
+The separate MoveItPy example is launched with
 
 ```
 pixi run control-hw

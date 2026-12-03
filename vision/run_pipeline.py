@@ -90,19 +90,19 @@ def main():
     )
     print(f"Simulation ROS_DOMAIN_ID={sim_env['ROS_DOMAIN_ID']} "
           f"GZ_PARTITION={sim_env['GZ_PARTITION']}", flush=True)
+    print(f"Inspect from another terminal on this machine: "
+          f"ROS_DOMAIN_ID={sim_env['ROS_DOMAIN_ID']} ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST "
+          "pixi run ros topic info /drawing_paths --verbose --no-daemon", flush=True)
     processes = []
     try:
         processes.append(start_ros('sim', env=sim_env))
         processes.append(start_ros(
-            'bash', '-c',
-            'source install/setup.bash && exec ros2 launch ur_moveit_py drawing_sim.launch.py "$@"',
-            'drawing-subscriber', *(f'{name}:={value}' for name, value in vars(paper).items()),
+            'ros', 'launch', 'ur_moveit_py', 'drawing_sim.launch.py',
+            *(f'{name}:={value}' for name, value in vars(paper).items()),
             env=sim_env,
         ))
         with subprocess.Popen(
-            ['pixi', 'run', 'bash', '-c',
-             'source install/setup.bash && exec ros2 run ur_moveit_py drawing_publisher "$1"',
-             'drawing-publisher', str(drawing)],
+            ['pixi', 'run', 'ros', 'run', 'ur_moveit_py', 'drawing_publisher', str(drawing)],
             cwd=ROBOT, env=sim_env,
         ) as publisher:
             if publisher.wait():

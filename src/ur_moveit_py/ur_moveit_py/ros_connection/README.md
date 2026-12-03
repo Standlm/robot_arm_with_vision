@@ -5,14 +5,28 @@ the Pixi environment installed. In a second terminal run `pixi run drawing-sim`.
 This builds the drawing messages and starts the subscriber and the
 `drawing_plane` transform. Gazebo and MoveIt are provided by `pixi run sim`.
 
+In a third terminal on the same machine, check discovery from the repo root:
+
+```bash
+pixi run ros node list --no-daemon
+pixi run ros interface show drawing_interfaces/msg/DrawingPaths
+pixi run ros topic info /drawing_paths --verbose --no-daemon
+```
+
+Look for `/drawing_path_subscriber` and a subscription on `/drawing_paths`.
+The publisher sends one drawing and exits, so its count normally returns
+to zero. If the interface command fails, check the build output from
+`drawing-sim`. If the interface loads but the node is missing, check the
+subscriber terminal for startup errors and use the same `ROS_DOMAIN_ID` and
+discovery settings in all terminals. For `vision/run_pipeline.py`, copy
+the inspection command it prints.
+
 ## Publish a test path
 
 In a third terminal, from the repository root:
 
 ```bash
-pixi shell
-source install/setup.bash
-ros2 run ur_moveit_py drawing_publisher - <<'JSON'
+pixi run ros run ur_moveit_py drawing_publisher - <<'JSON'
 {"frame_id":"drawing_plane","strokes":[[[0.14,0.08],[0.16,0.08],[0.16,0.10]],[[0.13,0.10],[0.13,0.08]]]}
 JSON
 ```
