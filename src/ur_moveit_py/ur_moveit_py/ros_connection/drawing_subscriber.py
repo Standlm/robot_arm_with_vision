@@ -1,7 +1,9 @@
 """Execute drawing strokes with the running simulation's MoveIt instance."""
 
 from collections import deque
+import json
 from math import isclose, isfinite
+from pathlib import Path
 from time import monotonic
 
 import rclpy
@@ -24,6 +26,9 @@ from rclpy.time import Time
 from sensor_msgs.msg import JointState
 from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import Header
+from tf2_ros import Buffer, TransformListener
+
+from .drawing_publisher import drawing_message
 
 
 UR_JOINTS = {
@@ -57,6 +62,11 @@ class DrawingSubscriber(Node):
 
         self.pending = deque()
         self.active = False
+        drawing_file = self.declare_parameter('drawing_file', '').value
+        self.one_shot = bool(drawing_file)
+        self.plan_only = self.declare_parameter('plan_only', False).value
+        self.exit_code = None
+        self.startup_deadline = monotonic() + 90
         self.joint_state_stamp = None
         self.joint_state_received_at = None
         self.waiting_for = []
@@ -77,12 +87,19 @@ class DrawingSubscriber(Node):
             if self.add_gazebo_floor else None
         )
         qos = QoSProfile(depth=10, durability=DurabilityPolicy.TRANSIENT_LOCAL)
-        self.create_subscription(DrawingPaths, '/drawing_paths', self.on_drawing, qos)
+        if self.one_shot:
+            self.tf_buffer = Buffer()
+            self.tf_listener = TransformListener(self.tf_buffer, self)
+            self.on_drawing(drawing_message(json.loads(Path(drawing_file).read_text())))
+            if not self.pending:
+                raise ValueError('Invalid drawing file')
+        else:
+            self.create_subscription(DrawingPaths, '/drawing_paths', self.on_drawing, qos)
         self.create_subscription(
             JointState, '/joint_states', self.on_joint_state, qos_profile_sensor_data,
         )
         self.create_timer(0.1, self.start_next, clock=Clock(clock_type=ClockType.STEADY_TIME))
-        self.get_logger().info('Waiting for drawings on /drawing_paths and for MoveIt')
+            self.get_logger().info('Waiting for drawings on /drawing_paths and for MoveIt')
 
     def on_joint_state(self, message):
         valid_joints = {
@@ -147,6 +164,10 @@ class DrawingSubscriber(Node):
         if self.active or not self.pending:
             return
         missing = []
+        if self.one_shot:
+            frame = self.pending[0].header.frame_id
+            if not self.tf_buffer.can_transform('base_link', frame, Time()):
+                missing.append(f'TF from base_link to {frame}')
         joint_state_wait = self.joint_state_wait_reason()
         if joint_state_wait is not None:
             missing.append(joint_state_wait)
@@ -167,6 +188,9 @@ class DrawingSubscriber(Node):
             if missing != self.waiting_for:
                 self.get_logger().info(f'Drawing queued. Waiting for {", ".join(missing)}')
                 self.waiting_for = missing
+            if self.one_shot and monotonic() >= self.startup_deadline:
+                self.get_logger().error(f'Timed out waiting for {", ".join(missing)}')
+                self.exit_code = 1
             return
         self.waiting_for = []
         self.active = True
@@ -181,14 +205,24 @@ class DrawingSubscriber(Node):
         try:
             if self.planning_scene is not None:
                 await self.apply_gazebo_floor()
+            if self.plan_only:
+                pose = self.tool_pose(drawing.strokes[0].points[0], pen_down=False)
+                goal = await self.approach_goal(header, pose)
+                goal.planning_options.plan_only = True
+                await self.run_action(self.move_group, goal, 'Pen-up preflight')
+                self.get_logger().info('Planned the first pen-up approach successfully')
+                self.exit_code = 0
+                return
             for index, stroke in enumerate(drawing.strokes, start=1):
                 try:
                     await self.draw_stroke(header, stroke, first_stroke=index == 1)
                 except RuntimeError as error:
                     raise RuntimeError(f'Stroke {index}: {error}') from error
             self.get_logger().info(f'Executed drawing with {len(drawing.strokes)} strokes')
+            self.exit_code = 0
         except Exception as error:
             self.get_logger().error(f'Drawing failed: {error}')
+            self.exit_code = 1
         finally:
             self.active = False
 
@@ -255,9 +289,23 @@ class DrawingSubscriber(Node):
         response = await self.ik.call_async(request)
         code = response.error_code.val
         if code == MoveItErrorCodes.NO_IK_SOLUTION:
-            raise RuntimeError(
-                f'No collision-free IK solution found for {target}. Check paper pose and tool orientation.'
-            )
+            # This diagnostic result must never reach the motion planner.
+            request.ik_request.avoid_collisions = False
+            diagnostic = await self.ik.call_async(request)
+            diagnostic_code = diagnostic.error_code.val
+            if diagnostic_code == MoveItErrorCodes.SUCCESS:
+                detail = (
+                    'IK found a pose when queried without collision checking. '
+                    'Inspect self-collision and nearby objects in the MoveIt planning scene.'
+                )
+            elif diagnostic_code == MoveItErrorCodes.NO_IK_SOLUTION:
+                detail = (
+                    'IK also failed without collision checking. '
+                    'Check drawing_plane relative to base_link, tool orientation, and reach.'
+                )
+            else:
+                detail = f'The diagnostic IK query returned MoveIt error {diagnostic_code}.'
+            raise RuntimeError(f'No collision-checked IK solution found for {target}. {detail}')
         if code != MoveItErrorCodes.SUCCESS:
             raise RuntimeError(f'Pen-up IK failed for {target} (MoveIt error {code})')
 
@@ -302,6 +350,10 @@ def main(args=None):
         node = DrawingSubscriber()
         executor.add_node(node)
         try:
+            if node.one_shot:
+                while rclpy.ok() and node.exit_code is None:
+                    executor.spin_once(timeout_sec=0.2)
+                return node.exit_code
             executor.spin()
         finally:
             executor.shutdown()

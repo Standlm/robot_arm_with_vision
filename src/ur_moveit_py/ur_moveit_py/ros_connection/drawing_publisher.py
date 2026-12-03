@@ -12,6 +12,15 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 TOPIC = '/drawing_paths'
 
 
+def drawing_message(payload):
+    message = DrawingPaths(strokes=[
+        Stroke(points=[Point2D(x=float(point[0]), y=float(point[1])) for point in points])
+        for points in payload['strokes']
+    ])
+    message.header.frame_id = payload['frame_id']
+    return message
+
+
 @contextmanager
 def drawing_publisher():
     rclpy.init(args=[])
@@ -23,11 +32,7 @@ def drawing_publisher():
             publisher = node.create_publisher(DrawingPaths, TOPIC, qos)
 
             def publish(payload, *, wait_for_subscriber=False):
-                message = DrawingPaths(strokes=[
-                    Stroke(points=[Point2D(x=float(point[0]), y=float(point[1])) for point in points])
-                    for points in payload['strokes']
-                ])
-                message.header.frame_id = payload['frame_id']
+                message = drawing_message(payload)
                 message.header.stamp = node.get_clock().now().to_msg()
 
                 if wait_for_subscriber:

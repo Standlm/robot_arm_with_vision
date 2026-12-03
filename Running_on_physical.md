@@ -5,6 +5,33 @@ provides ROS 2 Jazzy. **Set `ROS_DOMAIN_ID=3` in every terminal**, including
 the driver, MoveIt, TF, subscriber, publisher, and any terminal used to inspect
 the ROS graph.
 
+## Run the hardware pipeline
+
+After exporting a drawing, stop any manually launched driver, MoveIt, and
+paper TF publisher in domain 3. With the UR3e in Remote Control mode, run
+the following from the repository root on the Ubuntu workstation. Set
+`PAPER_X`, `PAPER_Y`, `PAPER_Z`, and `TIP_OFFSET_M` to your measured values
+in metres. The paper origin is its bottom-left corner in `base_link`.
+
+```bash
+python3 vision/run_physical.py vision/outputs/drawing_paths.json \
+  --paper-x "$PAPER_X" --paper-y "$PAPER_Y" --paper-z "$PAPER_Z" \
+  --tip-offset-m "$TIP_OFFSET_M"
+```
+
+The pipeline builds the workspace, starts the driver, MoveIt, and paper TF
+in domain 3, then plans the first pen-up approach and reports the result.
+It shuts down the processes it started when it exits. Use `--paper-yaw`
+for a rotated horizontal sheet and `--calibration` for the arm's factory
+calibration YAML.
+
+When ready to draw with the operator at the pendant and the area clear,
+rerun the same command with `--execute`. The pipeline repeats the
+preflight before executing and uses collision checking throughout motion
+planning. Add `--clearance-m` with a measured positive value for a test
+pass above the paper. The first preflight covers the pen-up approach.
+The subscriber checks each Cartesian stroke before executing it.
+
 ## 1. Prepare a drawing
 
 With Pixi installed, run:
@@ -140,7 +167,25 @@ pixi run ros run ur_moveit_py drawing_subscriber --ros-args \
 Check the first pen-up pose in MoveIt with collision checking enabled
 before publishing. With the example X/Y, the first target in the
 subscriber log was about 7.4 cm from the base origin in XY and failed IK
-at the logged approach height.
+at the logged approach height. Raising `drawing_z` changes only height.
+With the drawing publisher stopped, check the actual paper transform:
+
+```bash
+export ROS_DOMAIN_ID=3
+pixi run ros run tf2_ros tf2_echo base_link drawing_plane
+```
+
+If the paper sits close to the base, test a farther location in RViz with
+collision checking enabled, then move the paper and recalibrate its TF to
+match. When the TF origin is on the paper surface, use `drawing_z:=0.0`
+for contact and a measured positive value for a clearance pass.
+
+After rebuilding and restarting the subscriber, an IK failure reports
+whether a diagnostic query without collision checking found a joint
+solution. If it did, inspect the planning scene for self-collision and
+nearby objects. If both searches failed, check the measured transform,
+marker orientation, and reach in RViz. A diagnostic query never sends a
+motion goal.
 
 ## Verify ROS discovery before publishing
 
