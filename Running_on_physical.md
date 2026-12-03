@@ -16,14 +16,17 @@ in metres. The paper origin is its bottom-left corner in `base_link`.
 ```bash
 python3 vision/run_physical.py vision/outputs/drawing_paths.json \
   --paper-x "$PAPER_X" --paper-y "$PAPER_Y" --paper-z "$PAPER_Z" \
-  --tip-offset-m "$TIP_OFFSET_M"
+  --tip-offset-m "$TIP_OFFSET_M" --calibration "$HOME/ur3e_calibration.yaml"
 ```
 
 The pipeline builds the workspace, starts the driver, MoveIt, and paper TF
 in domain 3, then plans the first pen-up approach and reports the result.
-It shuts down the processes it started when it exits. Use `--paper-yaw`
-for a rotated horizontal sheet and `--calibration` for the arm's factory
-calibration YAML.
+It shuts down the processes it started when it exits. Set `--robot-ip` if
+the arm uses a different IPv4 address. Use `--paper-roll`, `--paper-pitch`,
+and `--paper-yaw` in radians to match the measured board orientation. For
+the axes in `board_calibration.json`, use `--paper-roll 1.5707963267948966`
+with pitch and yaw at zero. This puts the paper's up axis along base +Z
+and its outward normal along base −Y.
 
 When ready to draw with the operator at the pendant and the area clear,
 rerun the same command with `--execute`. The pipeline repeats the

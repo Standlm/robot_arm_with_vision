@@ -1,6 +1,7 @@
 """Plan or execute an exported drawing with the physical UR3e."""
 
 import argparse
+from ipaddress import IPv4Address
 import json
 from math import isfinite
 import os
@@ -18,14 +19,19 @@ def main():
     for axis in ('x', 'y', 'z'):
         parser.add_argument(f'--paper-{axis}', type=float, required=True,
                             help=f'Measured base_link {axis.upper()} of the paper origin in metres')
-    parser.add_argument('--paper-yaw', type=float, default=0.0, help='Paper yaw in radians')
+    for angle in ('roll', 'pitch', 'yaw'):
+        parser.add_argument(f'--paper-{angle}', type=float, default=0.0,
+                            help=f'Paper {angle} in radians')
+    parser.add_argument('--robot-ip', type=IPv4Address, default='192.168.56.101',
+                        help='UR3e IPv4 address (default: %(default)s)')
     parser.add_argument('--tip-offset-m', type=float, required=True)
     parser.add_argument('--clearance-m', type=float, default=0.0)
     parser.add_argument('--calibration', type=Path, help='Factory calibration YAML')
     parser.add_argument('--execute', action='store_true', help='Draw after preflight passes')
     args = parser.parse_args()
     if not all(isfinite(value) for value in (
-        args.paper_x, args.paper_y, args.paper_z, args.paper_yaw,
+        args.paper_x, args.paper_y, args.paper_z,
+        args.paper_roll, args.paper_pitch, args.paper_yaw,
         args.tip_offset_m, args.clearance_m,
     )):
         parser.error('Paper pose, tip offset, and clearance must be finite')
@@ -39,14 +45,15 @@ def main():
         parser.error('The physical ROS workspace requires Linux x86-64')
 
     env = dict(os.environ, ROS_DOMAIN_ID='3')
-    driver = ['driver']
+    driver = [
+        'ros2', 'launch', 'ur_robot_driver', 'ur_control.launch.py',
+        'ur_type:=ur3e', f'robot_ip:={args.robot_ip}', 'headless_mode:=true',
+    ]
     if args.calibration:
         calibration = args.calibration.resolve(strict=True)
-        driver = [
-            'ros2', 'launch', 'ur_robot_driver', 'ur_control.launch.py',
-            'ur_type:=ur3e', 'robot_ip:=192.168.56.101', 'headless_mode:=true',
-            f'kinematics_params_file:={calibration}',
-        ]
+        if not calibration.is_file():
+            parser.error('--calibration must point to the robot factory calibration YAML file')
+        driver.append(f'kinematics_params_file:={calibration}')
     subprocess.run(['pixi', 'run', 'build'], cwd=ROBOT, env=env, check=True)
     processes = {}
     try:
@@ -55,6 +62,7 @@ def main():
         processes['paper TF'] = start_ros(
             'ros', 'run', 'tf2_ros', 'static_transform_publisher',
             '--x', str(args.paper_x), '--y', str(args.paper_y), '--z', str(args.paper_z),
+            '--roll', str(args.paper_roll), '--pitch', str(args.paper_pitch),
             '--yaw', str(args.paper_yaw),
             '--frame-id', 'base_link', '--child-frame-id', 'drawing_plane', env=env,
         )

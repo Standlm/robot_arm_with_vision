@@ -67,6 +67,7 @@ class DrawingSubscriber(Node):
         self.plan_only = self.declare_parameter('plan_only', False).value
         self.exit_code = None
         self.startup_deadline = monotonic() + 90
+        self.joint_state = None
         self.joint_state_stamp = None
         self.joint_state_received_at = None
         self.waiting_for = []
@@ -95,11 +96,11 @@ class DrawingSubscriber(Node):
                 raise ValueError('Invalid drawing file')
         else:
             self.create_subscription(DrawingPaths, '/drawing_paths', self.on_drawing, qos)
+            self.get_logger().info('Waiting for drawings on /drawing_paths and for MoveIt')
         self.create_subscription(
             JointState, '/joint_states', self.on_joint_state, qos_profile_sensor_data,
         )
         self.create_timer(0.1, self.start_next, clock=Clock(clock_type=ClockType.STEADY_TIME))
-            self.get_logger().info('Waiting for drawings on /drawing_paths and for MoveIt')
 
     def on_joint_state(self, message):
         valid_joints = {
@@ -107,6 +108,7 @@ class DrawingSubscriber(Node):
             if isfinite(position)
         }
         if UR_JOINTS <= valid_joints:
+            self.joint_state = message
             self.joint_state_stamp = Time.from_msg(message.header.stamp)
             self.joint_state_received_at = monotonic()
 
@@ -118,7 +120,7 @@ class DrawingSubscriber(Node):
         if stamp is None:
             return 'all six UR3e positions on /joint_states'
         if monotonic() - self.joint_state_received_at > 1.0:
-            return 'new /joint_states (check that Gazebo is playing and the broadcaster is active)'
+            return 'fresh /joint_states from the active joint state broadcaster'
         if stamp.nanoseconds == 0:
             return 'nonzero timestamps on /joint_states'
         # Gazebo clock and joint states arrive on separate topics, so the latest
@@ -276,6 +278,9 @@ class DrawingSubscriber(Node):
         await self.run_action(self.execute, goal, 'Stroke execution')
 
     async def approach_goal(self, header, pose):
+        joint_state_wait = self.joint_state_wait_reason()
+        if joint_state_wait is not None:
+            raise RuntimeError(f'Pen-up IK requires {joint_state_wait}')
         position = pose.position
         target = (f'tool0 at ({position.x:.3f}, {position.y:.3f}, {position.z:.3f}) m '
                   f'in {header.frame_id}')
@@ -283,6 +288,8 @@ class DrawingSubscriber(Node):
         request = GetPositionIK.Request()
         request.ik_request.group_name = 'ur_manipulator'
         request.ik_request.ik_link_name = 'tool0'
+        request.ik_request.robot_state.joint_state = self.joint_state
+        request.ik_request.robot_state.is_diff = True
         request.ik_request.pose_stamped = PoseStamped(header=header, pose=pose)
         request.ik_request.avoid_collisions = True
         request.ik_request.timeout = Duration(sec=1)
@@ -307,6 +314,11 @@ class DrawingSubscriber(Node):
                 detail = f'The diagnostic IK query returned MoveIt error {diagnostic_code}.'
             raise RuntimeError(f'No collision-checked IK solution found for {target}. {detail}')
         if code != MoveItErrorCodes.SUCCESS:
+            if code == MoveItErrorCodes.FRAME_TRANSFORM_FAILURE:
+                raise RuntimeError(
+                    f'MoveIt could not transform the target {target}. '
+                    'Check that MoveIt can see the paper TF publisher in its ROS domain.'
+                )
             raise RuntimeError(f'Pen-up IK failed for {target} (MoveIt error {code})')
 
         solution = response.solution.joint_state
